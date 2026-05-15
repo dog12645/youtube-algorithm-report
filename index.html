@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>유튜브 알고리즘, 쉽게 풀어쓴 안내서 — 공식 자료로 답하는 8가지 질문</title>
+<meta name="description" content="중학생·비개발자도 이해할 수 있게 풀어쓴 유튜브 알고리즘 안내서. 모든 영문 인용은 한국어 번역 병기, 모든 정보는 시점(현재 유효 / 과거 정보 / 역사적 변천) 표시.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@500;700&display=swap">
+<style>
+/* ============================================================
+   Design tokens — DESIGN.md 기반 (Apple-adapted, single accent)
+   ============================================================ */
+:root {
+  --bg: #ffffff;
+  --bg-parchment: #f5f5f7;
+  --bg-pearl: #fafafc;
+
+  --ink: #1d1d1f;
+  --ink-soft: #333333;
+  --ink-mute: #6e6e73;
+  --ink-faint: #a1a1a6;
+
+  --accent: #0066cc;
+  --accent-focus: #0071e3;
+  --accent-soft: #e6f0fa;
+
+  --line: #d2d2d7;
+  --line-soft: #e8e8ed;
+  --line-faint: #f0f0f0;
+
+  --tier1-bg: #0066cc;
+  --tier2-bg: #6e6e73;
+
+  --pos: #1d8348;
+  --warn: #a16207;
+  --neg: #b91c1c;
+
+  /* 시점 배지 색상 — DESIGN.md semantic 토큰 활용 */
+  --age-stable-bg: #e6f4ea;
+  --age-stable-fg: #1d8348;
+  --age-stable-line: #b7dfc5;
+
+  --age-old-bg: #fdf4e3;
+  --age-old-fg: #a16207;
+  --age-old-line: #ebcf94;
+
+  --age-history-bg: #ecedef;
+  --age-history-fg: #555555;
+  --age-history-line: #c8cad0;
+
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  --font-serif: 'Noto Serif KR', 'Pretendard Variable', Pretendard, Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  --t-hero: clamp(2.5rem, 5vw, 3.5rem);
+  --t-display: clamp(2rem, 3.5vw, 2.5rem);
+  --t-h2: clamp(1.5rem, 2.5vw, 1.875rem);
+  --t-h3: 1.25rem;
+  --t-lead: 1.3rem;
+  --t-body: 1.0625rem;
+  --t-small: 0.875rem;
+  --t-xs: 0.75rem;
+
+  --measure: 38rem;
+  --measure-wide: 56rem;
+  --page: 84rem;
+  --gutter: clamp(1.25rem, 3vw, 2.5rem);
+  --col-toc: 14rem;
+  --section-pad: clamp(3rem, 6vw, 5rem);
+
+  --r-sm: 8px;
+  --r-md: 11px;
+  --r-lg: 18px;
+  --r-pill: 9999px;
+
+  --shadow-product: rgba(0, 0, 0, 0.18) 3px 5px 30px 0;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1d1f;
+    --bg-parchment: #2a2a2c;
+    --bg-pearl: #252527;
+    --ink: #f5f5f7;
+    --ink-soft: #cccccc;
+    --ink-mute: #a1a1a6;
+    --ink-faint: #6e6e73;
+    --accent: #2997ff;
+    --accent-focus: #4ba6ff;
+    --accent-soft: rgba(41, 151, 255, 0.12);
+    --line: #3a3a3c;
+    --line-soft: #2a2a2c;
+    --line-faint: #252527;
+    --tier1-bg: #2997ff;
+    --tier2-bg: #a1a1a6;
+
+    --age-stable-bg: rgba(29, 131, 72, 0.18);
+    --age-stable-fg: #6fc391;
+    --age-stable-line: rgba(29, 131, 72, 0.45);
+
+    --age-old-bg: rgba(161, 98, 7, 0.18);
+    --age-old-fg: #e5b260;
+    --age-old-line: rgba(161, 98, 7, 0.45);
+
+    --age-history-bg: rgba(140, 140, 145, 0.15);
+    --age-history-fg: #b0b0b5;
+    --age-history-line: rgba(140, 140, 145, 0.35);
+
+    --shadow-product: rgba(0, 0, 0, 0.55) 3px 5px 30px 0;
+  }
+}
+
+/* ============================================================
+   Reset + base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'tnum' 1, 'kern' 1;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+img, svg { max-width: 100%; display: block; }
+a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-fast) var(--ease);
+}
+a:hover { border-bottom-color: var(--accent); }
+a:focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   Layout primitives
+   ============================================================ */
+.page {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.measure { max-width: var(--measure); }
+.measure-wide { max-width: var(--measure-wide); }
+
+/* ============================================================
+   Masthead (hero)
+   ============================================================ */
+.masthead {
+  background: var(--bg-parchment);
+  padding: clamp(4rem, 8vw, 7rem) 0 clamp(3rem, 5vw, 5rem);
+  border-bottom: none;
+}
+.masthead-inner {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.masthead .kicker {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.25rem;
+}
+.masthead h1 {
+  font-size: var(--t-hero);
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.022em;
+  margin: 0 0 1.5rem;
+  max-width: 22ch;
+  color: var(--ink);
+}
+.masthead .dek {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-weight: 400;
+  max-width: 44ch;
+  margin: 0 0 2rem;
+}
+.masthead .meta {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-mute);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+/* ============================================================
+   Reading guide (cover-following intro card)
+   ============================================================ */
+.reading-guide {
+  background: var(--bg);
+  padding: var(--section-pad) 0;
+}
+.reading-guide-inner {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.reading-guide h2 {
+  font-size: var(--t-h2);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+}
+.reading-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.guide-card {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+  background: var(--bg);
+}
+.guide-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+}
+.guide-card p {
+  margin: 0 0 0.75rem;
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.guide-card p:last-child { margin-bottom: 0; }
+.guide-card-example {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--line-soft);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-mute);
+}
+
+/* ============================================================
+   Content layout (sticky ToC + main)
+   ============================================================ */
+.content {
+  display: grid;
+  grid-template-columns: var(--col-toc) 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--section-pad) var(--gutter);
+}
+@media (max-width: 960px) {
+  .content { grid-template-columns: 1fr; }
+  .toc { display: none; }
+}
+
+.toc {
+  position: sticky;
+  top: 2rem;
+  align-self: start;
+  padding: 1rem 0;
+  font-size: var(--t-small);
+}
+.toc h4 {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 0 0 0.75rem;
+}
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.toc li {
+  margin-bottom: 0.25rem;
+}
+.toc a {
+  display: block;
+  padding: 0.4rem 0.75rem;
+  color: var(--ink-soft);
+  border-bottom: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  transition: all var(--dur-fast) var(--ease);
+  line-height: 1.4;
+}
+.toc a:hover {
+  background: var(--bg-parchment);
+  color: var(--ink);
+}
+.toc a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.main {
+  min-width: 0;
+}
+
+/* ============================================================
+   Section + heading rhythm
+   ============================================================ */
+section {
+  scroll-margin-top: 2rem;
+  padding: 1.5rem 0 3rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+section:last-child { border-bottom: none; }
+
+.section-num {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.main h2 {
+  font-size: var(--t-display);
+  font-weight: 600;
+  line-height: 1.10;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.5rem;
+  color: var(--ink);
+  max-width: 32ch;
+}
+.main h3 {
+  font-size: var(--t-h2);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  margin: 2.5rem 0 1rem;
+  color: var(--ink);
+  max-width: 36ch;
+}
+.main h4 {
+  font-size: var(--t-h3);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.008em;
+  margin: 1.75rem 0 0.5rem;
+  color: var(--ink);
+}
+.main p {
+  margin: 0 0 1.1rem;
+  max-width: var(--measure);
+  font-size: var(--t-body);
+  color: var(--ink);
+}
+.main p.lead {
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 2rem;
+}
+.main ul, .main ol {
+  max-width: var(--measure);
+  padding-left: 1.5rem;
+  margin: 0 0 1.25rem;
+}
+.main li {
+  margin-bottom: 0.5rem;
+  line-height: 1.7;
+}
+.main strong { font-weight: 600; }
+
+/* ============================================================
+   Bilingual quote — the centerpiece component
+   ============================================================ */
+.bquote {
+  max-width: var(--measure-wide);
+  margin: 1.75rem 0;
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.bquote-en {
+  padding: 1.25rem 1.5rem 0.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 0;
+  letter-spacing: 0;
+}
+.bquote-en::before { content: "“"; color: var(--accent); margin-right: 0.1em; }
+.bquote-en::after { content: "”"; color: var(--accent); margin-left: 0.1em; }
+.bquote-ko {
+  padding: 0.5rem 1.5rem 0.5rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0;
+  font-weight: 400;
+}
+.bquote-ko::before {
+  content: "→ 한국어";
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+}
+.bquote-meta {
+  padding: 0.75rem 1.5rem 1.25rem;
+  border-top: 1px solid var(--line-faint);
+  margin-top: 0.5rem;
+  font-size: var(--t-small);
+  color: var(--ink-mute);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+}
+
+/* Citation pill */
+.cite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.15rem 0.55rem 0.15rem 0.15rem;
+  background: var(--bg-parchment);
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: none;
+  transition: all var(--dur-fast) var(--ease);
+  white-space: nowrap;
+}
+.cite:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-bottom: none;
+}
+.cite:active { transform: scale(0.97); }
+.cite-tier {
+  display: inline-block;
+  padding: 0.05em 0.45em;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  line-height: 1.6;
+}
+.cite-tier.t1 { background: var(--tier1-bg); }
+.cite-tier.t2 { background: var(--tier2-bg); }
+
+/* Age badges — 시점 표기의 핵심 시각 요소 */
+.age {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1.4;
+  border: 1px solid;
+}
+.age.stable {
+  background: var(--age-stable-bg);
+  color: var(--age-stable-fg);
+  border-color: var(--age-stable-line);
+}
+.age.old {
+  background: var(--age-old-bg);
+  color: var(--age-old-fg);
+  border-color: var(--age-old-line);
+}
+.age.history {
+  background: var(--age-history-bg);
+  color: var(--age-history-fg);
+  border-color: var(--age-history-line);
+}
+.age::before {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+/* ============================================================
+   Analogy / explainer boxes
+   ============================================================ */
+.analogy {
+  max-width: var(--measure-wide);
+  margin: 2rem 0;
+  padding: 1.5rem 1.75rem;
+  background: var(--bg-parchment);
+  border-radius: var(--r-lg);
+  border-left: 3px solid var(--accent);
+}
+.analogy-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}
+.analogy p { margin: 0 0 0.75rem; }
+.analogy p:last-child { margin-bottom: 0; }
+
+/* Term definition (inline glossary) */
+.term {
+  border-bottom: 1px dotted var(--ink-mute);
+  cursor: help;
+  font-style: normal;
+  position: relative;
+}
+.term:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* Glossary inline box (statically rendered, not tooltip) */
+.glossary-inline {
+  display: block;
+  max-width: var(--measure);
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--bg-pearl);
+  border: 1px solid var(--line-faint);
+  border-radius: var(--r-md);
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+}
+.glossary-inline strong {
+  color: var(--ink);
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+/* ============================================================
+   Do / Don't lists
+   ============================================================ */
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: var(--measure-wide);
+  margin: 2rem 0;
+}
+@media (min-width: 720px) {
+  .do-dont { grid-template-columns: 1fr 1fr; }
+}
+.do-dont-card {
+  padding: 1.5rem 1.75rem;
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+}
+.do-dont-card.do { border-top: 3px solid var(--pos); }
+.do-dont-card.dont { border-top: 3px solid var(--ink-mute); }
+.do-dont-card h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1rem;
+  letter-spacing: 0;
+}
+.do-dont-card.do h4 { color: var(--pos); }
+.do-dont-card.dont h4 { color: var(--ink-mute); }
+.do-dont-card ul {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+.do-dont-card li {
+  margin-bottom: 0.5rem;
+  font-size: var(--t-small);
+  line-height: 1.6;
+  color: var(--ink);
+}
+.do-dont-card li:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   Stat strip + figure
+   ============================================================ */
+.stat-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  max-width: var(--measure-wide);
+  margin: 1.5rem 0;
+}
+.stat-card {
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+.stat-value {
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--accent);
+  margin: 0 0 0.25rem;
+  font-feature-settings: 'tnum' 1;
+}
+.stat-label {
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+.stat-source {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-mute);
+  margin: 0;
+}
+
+/* ============================================================
+   Step / flow
+   ============================================================ */
+.flow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  max-width: var(--measure-wide);
+  margin: 1.5rem 0 2rem;
+  counter-reset: flow-step;
+}
+.flow-step {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--r-lg);
+  counter-increment: flow-step;
+}
+.flow-step::before {
+  content: counter(flow-step);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: var(--t-small);
+  font-weight: 600;
+}
+.flow-step h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.flow-step p {
+  margin: 0 0 0.5rem;
+  font-size: var(--t-small);
+  color: var(--ink-soft);
+  line-height: 1.6;
+}
+.flow-step p:last-child { margin-bottom: 0; }
+
+/* ============================================================
+   Table
+   ============================================================ */
+.table-wrap {
+  max-width: var(--measure-wide);
+  margin: 1.5rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+}
+thead th {
+  background: var(--bg-parchment);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+tbody td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line-faint);
+  color: var(--ink);
+  vertical-align: top;
+  line-height: 1.55;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--bg-parchment); }
+td.num, td.year { font-family: var(--font-mono); font-feature-settings: 'tnum' 1; white-space: nowrap; }
+
+/* ============================================================
+   Callout (작성자 해석 / 주의)
+   ============================================================ */
+.callout {
+  max-width: var(--measure-wide);
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-parchment);
+  border-radius: var(--r-lg);
+  border-left: 3px solid var(--ink-mute);
+}
+.callout-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 0.5rem;
+}
+.callout p:last-child { margin-bottom: 0; }
+.callout.interp { border-left-color: var(--accent); }
+.callout.interp .callout-label { color: var(--accent); }
+.callout.warn { border-left-color: var(--warn); background: var(--age-old-bg); }
+.callout.warn .callout-label { color: var(--age-old-fg); }
+
+/* Pullquote */
+.pull {
+  max-width: var(--measure);
+  margin: 2.5rem auto;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+}
+.pull blockquote {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.5vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 0 0 0.75rem;
+  font-style: normal;
+}
+.pull blockquote::before { content: "“"; color: var(--accent); margin-right: 0.1em; }
+.pull blockquote::after { content: "”"; color: var(--accent); margin-left: 0.1em; }
+.pull cite {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-style: normal;
+  color: var(--ink-mute);
+  letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   Appendix
+   ============================================================ */
+.appendix {
+  background: var(--bg-parchment);
+  padding: var(--section-pad) 0;
+}
+.appendix-inner {
+  max-width: var(--measure-wide);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.appendix h2 {
+  font-size: var(--t-display);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0 0 1.5rem;
+}
+.appendix h3 {
+  font-size: var(--t-h2);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  margin: 2.5rem 0 1rem;
+}
+.appendix p { margin: 0 0 1rem; }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+footer {
+  padding: 3rem var(--gutter) 4rem;
+  background: var(--bg);
+  text-align: center;
+  border-top: 1px solid var(--line-soft);
+}
+footer p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-mute);
+}
+footer p + p { margin-top: 0.5rem; }
+
+/* Print */
+@media print {
+  body { font-size: 10.5pt; line-height: 1.55; }
+  .toc, .reading-guide { display: none; }
+  .content { display: block; padding: 1rem; }
+  section { break-inside: avoid-page; }
+  .bquote { break-inside: avoid; }
+  a { color: inherit; border-bottom: none; }
+  .age, .cite { border: 1px solid currentColor !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===================================================================
+     COVER / MASTHEAD
+     =================================================================== -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="kicker">중학생·비개발자를 위한 안내서 · 2판</div>
+    <h1>유튜브 알고리즘, 쉽게 풀어쓴 안내서</h1>
+    <p class="dek">공식 자료로만 답하는 8가지 질문. 모든 영문 인용은 한국어 번역과 함께, 모든 정보는 “지금도 유효한지” 시점을 표시합니다.</p>
+    <p class="meta">초판 2026-05-13 · 2판 2026-05-15 · 출처: YouTube 공식 채널 + RecSys 동료심사 논문</p>
+  </div>
+</header>
+
+<!-- ===================================================================
+     READING GUIDE
+     =================================================================== -->
+<section class="reading-guide" id="how-to-read">
+  <div class="reading-guide-inner">
+    <span class="section-num">서장 · 이 보고서를 읽는 법</span>
+    <h2>먼저 알아둘 세 가지</h2>
+    <p class="measure">이 보고서는 “유튜브가 어떻게 다음 영상을 골라주는가”에 대해, 유튜브가 <strong>스스로 공개한 자료</strong>와 유튜브 엔지니어들이 <strong>학회에 낸 논문</strong>만 가지고 답합니다. 크리에이터 가이드나 SEO 팁은 다루지 않습니다. 그리고 모든 정보에는 “이건 지금도 맞는 말인가?”라는 시점 표시를 답니다.</p>
+
+    <div class="reading-guide-grid">
+
+      <div class="guide-card">
+        <h3>① 출처 등급</h3>
+        <p><strong style="color:var(--tier1-bg)">Tier 1 (공식)</strong> · 유튜브 본사가 직접 발표한 글, 임원의 공식 블로그·연설, howyoutubeworks 페이지, YouTube Help 도움말, Made on YouTube 발표.</p>
+        <p><strong style="color:var(--tier2-bg)">Tier 2 (논문)</strong> · 구글/유튜브 엔지니어가 RecSys 같은 동료심사 학회에 직접 낸 논문. 알고리즘의 기술적 구조를 설명할 때만 인용합니다.</p>
+        <div class="guide-card-example">
+          예: <span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span> · <span class="cite"><span class="cite-tier t2">T2</span> covington-2016</span>
+        </div>
+      </div>
+
+      <div class="guide-card">
+        <h3>② 시점 배지</h3>
+        <p><span class="age stable">현재 유효</span> · 2025–2026년 자료에서 재확인되거나, 원리 자체가 변하기 어려운 사실.</p>
+        <p><span class="age old">과거 정보</span> · 2024년 이전 자료에서만 확인됨. 그 후로 바뀌었을 수도 있음. <strong>꼭 “언제 기준”인지 확인</strong>하세요.</p>
+        <p><span class="age history">역사적 변천</span> · 의도적으로 옛날 이야기. 알고리즘이 어떤 과정을 거쳐 지금에 왔는지를 설명할 때.</p>
+      </div>
+
+      <div class="guide-card">
+        <h3>③ 영어 인용 + 한국어 번역</h3>
+        <p>모든 영문 원문에는 한국어 번역이 바로 아래 붙습니다. 영어가 “원본 그대로”이고, 한국어는 보고서 저자가 옮긴 것입니다. 의역이 들어가지 않게 단어 단위에 가깝게 옮겼지만, 정확한 뉘앙스는 원문이 기준입니다.</p>
+        <div class="guide-card-example">
+          “원문 영어” → 한국어 번역 + 출처 + 시점 배지 순서로 표시됩니다.
+        </div>
+      </div>
+
+    </div>
+
+    <div class="callout warn" style="margin-top:2.5rem;">
+      <span class="callout-label">중요한 한 가지 주의</span>
+      <p>유튜브 알고리즘은 <strong>계속 변합니다</strong>. 이 보고서에 적힌 구체적 수치(예: “하루 800억 신호 처리”)는 2021년 발표 당시 기준이며, 2026년 현재의 정확한 숫자가 아닐 수 있습니다. 또 추천 알고리즘의 <strong>정확한 수식·가중치는 공개되지 않습니다</strong>. 누군가 “이런 공식이다”라고 단정한다면, 그건 추측이거나 옛 정보일 가능성이 큽니다.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================================================================
+     MAIN CONTENT
+     =================================================================== -->
+<div class="content">
+
+  <!-- ============= STICKY TOC ============= -->
+  <nav class="toc" aria-label="목차">
+    <h4>목차</h4>
+    <ol>
+      <li><a href="#summary">30초 요약</a></li>
+      <li><a href="#q1">1. 알고리즘은 어디서 작동하나?</a></li>
+      <li><a href="#q2">2. 무엇을 보고 결정하나?</a></li>
+      <li><a href="#q3">3. 어떻게 작동하나 (단계별)</a></li>
+      <li><a href="#q4">4. 내 영상 노출을 어떻게 늘리나?</a></li>
+      <li><a href="#q5">5. 노출을 막는 경우는?</a></li>
+      <li><a href="#q6">6. 검색은 어떻게 다른가?</a></li>
+      <li><a href="#q7">7. 지금도 유효한 것 vs 바뀌었을 수도 있는 것</a></li>
+      <li><a href="#q8">8. 자료가 답하지 않는 것</a></li>
+      <li><a href="#appendix">부록: 출처 + 용어</a></li>
+    </ol>
+  </nav>
+
+  <article class="main">
+
+    <!-- =============================================================
+         §0. 30초 요약
+         ============================================================= -->
+    <section id="summary">
+      <span class="section-num">§ 0</span>
+      <h2>30초 요약</h2>
+      <p class="lead">유튜브 알고리즘은 “이 사람이 다음에 어떤 영상을 보고 싶어 할까, 그리고 그 영상이 이 사람에게 가치 있을까”를 예측해서 화면에 보여주는 시스템입니다.</p>
+
+      <div class="analogy">
+        <span class="analogy-label">머릿속 그림 — 도서관 사서</span>
+        <p>거대한 도서관에 책이 너무 많아서, 사서가 손님 한 명 한 명마다 따로 추천을 해준다고 상상해 보세요. 사서는 손님의 과거 대출 기록과 손님과 비슷한 다른 사람들의 기록을 보고 책을 고릅니다. 유튜브 알고리즘이 하는 일이 정확히 그렇습니다. 손님이 직접 책을 찾는 것(검색)과는 다른 일입니다.</p>
+        <p>이 비유는 유튜브 추천 부문 부사장 Cristos Goodrow가 직접 쓴 표현이기도 합니다 (2021년 글). <span class="age stable">현재 유효</span></p>
+      </div>
+
+      <h3>핵심 메시지 4개</h3>
+      <ol>
+        <li><strong>“랭킹”은 시스템 일부일 뿐.</strong> 알고리즘은 (1) 수십억 영상에서 수백 개를 추리고 → (2) 그 수백 개를 점수로 정렬하는 두 단계로 작동합니다. 우리가 흔히 말하는 “랭킹”은 두 번째 단계에서만 일어납니다.</li>
+        <li><strong>경쟁은 “같은 주제끼리”가 아니라 “이 사용자 × 이 순간” 안에서.</strong> 똑같은 영상이 어떤 사람에겐 1번 자리에, 다른 사람에겐 후보에도 못 들 수 있습니다.</li>
+        <li><strong>알고리즘은 클릭수가 아니라 만족도(satisfaction)를 학습합니다.</strong> 자극적 썸네일로 클릭을 늘려도, 시청자가 곧 떠나거나 낮은 평점을 주면 그 영상도 그 채널도 노출이 줄어듭니다.</li>
+        <li><strong>알고리즘은 “정해진 공식”이 없습니다.</strong> 사용자마다 어떤 신호가 더 중요한지를 모델이 동적으로 학습합니다. 누가 “이렇게 하면 무조건 노출 늘어난다”라고 단정하면 의심하세요.</li>
+      </ol>
+
+      <p style="margin-top:1.5rem;">아래 본문은 이 네 가지를 공식 자료로 하나씩 뒷받침합니다.</p>
+    </section>
+
+    <!-- =============================================================
+         §1. 유튜브 알고리즘은 어디서 작동하나?
+         ============================================================= -->
+    <section id="q1">
+      <span class="section-num">§ 1 · 어디서</span>
+      <h2>유튜브 알고리즘은 어디서 작동하나?</h2>
+      <p class="lead">유튜브에 영상이 보이는 자리는 여러 곳입니다. 하지만 공식 자료가 “추천 알고리즘”이라고 명시한 자리는 <strong>두 군데</strong>입니다.</p>
+
+      <h3>두 개의 추천 자리</h3>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">You can find recommendations at work in two main places: your homepage and the "Up Next" panel. Your homepage is what you see when you first open YouTube—it displays a mixture of personalized recommendations, subscriptions, and the latest news and information. The Up Next panel appears when you're watching a video and suggests additional content based on what you're currently watching, alongside other videos that we think you may be interested in.</blockquote>
+        <p class="bquote-ko">추천이 작동하는 주된 두 곳은 홈페이지와 ‘다음 동영상(Up Next)’ 패널입니다. 홈페이지는 유튜브를 처음 열었을 때 보이는 화면이며, 맞춤 추천 영상과 구독 채널 영상, 최신 뉴스가 섞여 있습니다. ‘다음 동영상’ 패널은 영상을 보는 도중에 옆(또는 아래)에 뜨는 칸이며, 지금 보는 영상과 사용자의 관심사를 함께 고려해 다음 영상을 제안합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Cristos Goodrow (YouTube 추천 부문 부사장), 2021-09-15</span>
+          <span class="age stable">현재 유효</span>
+        </div>
+      </div>
+
+      <p>한국어 공식 페이지(<a href="https://www.youtube.com/howyoutubeworks/recommendations/">howyoutubeworks</a>)도 똑같이 두 곳을 명시합니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en" lang="ko" style="font-style:normal;font-family:var(--font-sans);">YouTube에서 맞춤 동영상은 다음 두 곳에 표시됩니다. 홈페이지 … ‘다음 동영상’ 패널 …</blockquote>
+        <p class="bquote-ko" style="border-top:1px dashed var(--line-faint); margin-top:0.5rem; padding-top:0.5rem;">(이 인용은 원문이 이미 한국어이므로 번역 생략)</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-howyoutubeworks-rec"><span class="cite-tier t1">T1</span> howyoutubeworks-rec</a>
+          <span>YouTube 공식 한국어 페이지</span>
+          <span class="age stable">현재 유효</span>
+        </div>
+      </div>
+
+      <h3>이 둘이 아닌 자리는?</h3>
+
+      <p>그 외 자리는 작동 방식이 조금씩 다릅니다.</p>
+
+      <ul>
+        <li><strong>검색 결과</strong> — 사용자가 직접 입력한 단어가 입력이므로, 추천과 다른 시스템입니다. <a href="#q6">§6에서 자세히</a>.</li>
+        <li><strong>Shorts 피드</strong> — 세로 스와이프 화면. 공식 자료에 “이렇게 작동한다”고 자세히 적혀 있지 않습니다. <a href="#q8">§8의 빈칸 영역</a> 참조.</li>
+        <li><strong>구독 피드</strong> — 자신이 구독한 채널의 새 영상이 보이는 자리. 알고리즘 추천이 아니라 단순 신선도 기준입니다.</li>
+        <li><strong>알림</strong> — 공식 자료가 자세히 다루지 않음.</li>
+      </ul>
+
+      <p>그래서 이 보고서가 다루는 “알고리즘”은 주로 <strong>홈페이지 + 다음 동영상 + 검색</strong> 세 자리에서 작동하는 시스템입니다.</p>
+    </section>
+
+    <!-- =============================================================
+         §2. 무엇을 보고 결정하나?
+         ============================================================= -->
+    <section id="q2">
+      <span class="section-num">§ 2 · 무엇을 보고</span>
+      <h2>알고리즘은 무엇을 보고 다음 영상을 결정하나?</h2>
+      <p class="lead">유튜브 알고리즘은 사용자의 행동 신호 여러 가지를 동시에 봅니다. 단, “정해진 공식”은 없습니다.</p>
+
+      <h3>2.1 알고리즘이 보는 “6가지 신호”</h3>
+
+      <p>유튜브 추천 부문 부사장 Cristos Goodrow는 2021년 공식 블로그에서 알고리즘이 학습하는 신호를 직접 6가지로 정리했습니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">A number of signals build on each other to help inform our system about what you find satisfying: clicks, watchtime, survey responses, sharing, likes, and dislikes.</blockquote>
+        <p class="bquote-ko">우리 시스템이 “이 사용자가 어떤 영상에 만족하는가”를 알아내는 데 쓰는 신호는 여러 개가 서로 쌓여서 작동합니다: <strong>클릭, 시청 시간, 설문 응답, 공유, 좋아요, 싫어요</strong>입니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효</span>
+          <span style="font-family:var(--font-mono); font-size:var(--t-xs); color:var(--ink-mute);">(원리는 유효, 이후 dislikes 카운트 비공개 정책 변경 있음)</span>
+        </div>
+      </div>
+
+      <p>여섯 신호 각각이 무엇을 의미하는지 풀어쓰면:</p>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div>
+            <h4>클릭 (Clicks)</h4>
+            <p>썸네일을 보고 클릭했다는 행동. “관심 있다”는 약한 신호입니다. 단, 클릭만으로는 부족합니다(다음 단계 참조).</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>시청 시간 (Watch time)</h4>
+            <p>실제로 얼마나 오래 보았는가. 2012년부터 “클릭보다 시청 시간이 더 정확한 신호”로 채택됐습니다. <span class="age history">역사적 변천 — 그 후로도 핵심 신호로 유지</span></p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>설문 응답 (Survey responses)</h4>
+            <p>유튜브가 가끔 “이 영상이 얼마나 좋았나요?”라며 1–5점 별점을 묻는 그 설문입니다. <strong>4–5점만</strong> “가치 있는 시청 시간(valued watchtime)”으로 카운트됩니다.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>공유 (Sharing)</h4>
+            <p>이 영상을 다른 사람에게 보낸 행동. “이 영상은 진짜 좋았다”는 더 강한 신호.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>좋아요 (Likes)</h4>
+            <p>좋아요 버튼을 누른 행동.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>싫어요 (Dislikes)</h4>
+            <p>싫어요 버튼을 누른 행동. “이 영상이 마음에 안 들었다”는 신호. <span class="age old">과거 정보 — 2021-11부터 dislikes 카운트가 시청자에게 비공개 처리됨. 알고리즘에 어떻게 반영되는지는 그 이후 공식 발언 없음.</span></p>
+          </div>
+        </div>
+      </div>
+
+      <h3>2.2 “하루 800억 개의 신호”</h3>
+
+      <p>이 신호들은 어마어마한 양으로 처리됩니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">It's constantly evolving, learning every day from over 80 billion pieces of information we call signals.</blockquote>
+        <p class="bquote-ko">우리 시스템은 끊임없이 진화하며, 매일 <strong>800억 개가 넘는 정보 조각(우리는 이를 ‘신호’라고 부릅니다)</strong>으로부터 학습합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age old">과거 정보 (2021년 시점)</span>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">시점 주의</span>
+        <p>“하루 800억 신호”는 <strong>2021년 발표 당시</strong> 숫자입니다. 2026년 현재 정확한 숫자는 공개된 적이 없습니다. 다만 “신호 양이 막대하다”는 사실 자체는 변하지 않았다고 봐도 좋습니다.</p>
+      </div>
+
+      <h3>2.3 “정해진 공식이 없다”의 진짜 의미</h3>
+
+      <p>크리에이터 가이드를 보면 “이렇게 하면 알고리즘이 좋아한다”는 글이 많지만, 유튜브 본사가 직접 밝힌 입장은 다릅니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Like your recommendations though, the importance of each signal depends on you. If you're the kind of person to share any video that you watch, including the ones that you rate one or two stars, our system will know not to heavily factor in your shares when recommending content. All of this is why our system doesn't follow a set formula, but develops dynamically as your viewing habits change.</blockquote>
+        <p class="bquote-ko">추천 자체가 사람마다 다른 것처럼, <strong>각 신호의 중요도도 사용자마다 다릅니다</strong>. 예를 들어 평소 1–2점밖에 안 주는 영상까지 무차별로 공유하는 사용자라면, 그 사람의 “공유”라는 행동에는 시스템이 큰 비중을 두지 않습니다. 그래서 우리 시스템은 <strong>정해진 공식을 따르지 않고, 사용자의 시청 습관이 변하는 데 맞춰 동적으로 발전합니다</strong>.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효 (원리 차원)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">이 문장의 의미</span>
+        <p>“좋아요 5개 받으면 노출이 N배 늘어난다” 같은 단순 공식은 존재하지 않습니다. 같은 행동(예: 좋아요)도 그 사용자가 평소 좋아요를 얼마나 자주 누르는 사람인지에 따라 가중치가 다릅니다. 알고리즘은 <strong>각 사용자의 “신호 사용 습관” 자체를 학습</strong>합니다.</p>
+      </div>
+
+      <h3>2.4 신호가 학습되는 “사용자 임베딩”이란?</h3>
+
+      <p class="measure"><dfn class="term">임베딩(embedding)</dfn>이라는 용어가 자주 등장합니다. 어려운 단어이니 풀어둡니다.</p>
+      <div class="glossary-inline">
+        <strong>임베딩 (embedding)</strong> — 사람·영상·검색어 같은 항목을 <strong>수백 차원의 좌표</strong>로 표시한 것. 좌표가 가까우면 “비슷한 것”, 멀면 “다른 것”으로 시스템이 해석합니다. 예를 들어 사용자 A와 사용자 B가 비슷한 영상을 본다면, 두 사람의 좌표는 알고리즘 안에서 가깝게 학습됩니다.
+      </div>
+
+      <p>2016년 Covington 등의 논문은 이 좌표가 어떻게 만들어지는지 명시합니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">We learn high dimensional embeddings for each video in a fixed vocabulary and feed these embeddings into a feedforward neural network. A user's watch history is represented by a variable-length sequence of sparse video IDs … Search history is treated similarly to watch history — each query is tokenized into unigrams and bigrams and each token is embedded.</blockquote>
+        <p class="bquote-ko">우리는 모든 영상을 고차원 좌표(임베딩)로 학습시켜 신경망에 입력합니다. <strong>사용자의 시청 기록</strong>은 본 영상 ID들의 (길이가 매번 다른) 목록으로 표현됩니다. <strong>검색 기록</strong>도 같은 방식으로, 검색어를 한 단어/두 단어 단위로 쪼개 좌표화합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Covington et al., RecSys 2016</span>
+          <span class="age old">과거 정보 (2016년 모델 기준)</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <span class="callout-label">왜 “과거 정보” 배지?</span>
+        <p>2016년에 발표된 이 모델의 <strong>구조 자체</strong>는 이후에도 유사한 형태로 계속 쓰이는 것으로 보입니다(2019 Zhao 논문도 “2단계 구조”를 그대로 전제). 하지만 <strong>구체적인 신경망 구조·차원·학습 방법은 그 후 분명히 진화</strong>했을 것이며, 2026년 현재 정확한 구조는 공개되지 않았습니다. 그래서 “2016년 시점의 모델은 이러했다”로 읽는 것이 안전합니다.</p>
+      </div>
+
+    </section>
+
+    <!-- =============================================================
+         §3. 어떻게 작동하나 (단계별)
+         ============================================================= -->
+    <section id="q3">
+      <span class="section-num">§ 3 · 어떻게</span>
+      <h2>알고리즘은 어떻게 작동하나 — 두 단계로 풀어쓰기</h2>
+      <p class="lead">유튜브 알고리즘의 가장 중요한 구조적 사실 한 가지: <strong>“추천”은 하나의 거대한 점수 계산이 아니라 두 단계로 나뉘어 있습니다.</strong></p>
+
+      <h3>3.1 큰 그림 — 두 개의 거름망</h3>
+
+      <p>2016년 Covington 등의 논문은 시스템 전체 구조를 한 줄로 정리합니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">The system is comprised of two neural networks: one for candidate generation and one for ranking.</blockquote>
+        <p class="bquote-ko">이 시스템은 두 개의 신경망으로 구성되어 있습니다: 하나는 <strong>후보 생성(candidate generation)</strong>을 위한 것이고, 다른 하나는 <strong>랭킹(ranking)</strong>을 위한 것입니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Covington et al., RecSys 2016</span>
+          <span class="age stable">현재 유효 (2단계 구조는 이후 자료에서도 일관 확인)</span>
+        </div>
+      </div>
+
+      <p>같은 논문의 흐름도는 숫자로 정리됩니다.</p>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <p class="stat-value">수십억</p>
+          <p class="stat-label">전체 영상 (입력)</p>
+          <p class="stat-source">corpus</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-value">수백</p>
+          <p class="stat-label">후보 생성 통과</p>
+          <p class="stat-source">candidate generation</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-value">수십</p>
+          <p class="stat-label">랭킹 점수 상위</p>
+          <p class="stat-source">ranking</p>
+        </div>
+      </div>
+
+      <div class="analogy">
+        <span class="analogy-label">머릿속 그림 — 두 개의 거름망</span>
+        <p><strong>1단계 (거름망 1):</strong> 도서관 전체 책 중에서 “이 손님이 좋아할 만한” 책 수백 권을 일단 뽑아냅니다. 손님의 과거 대출 기록과 비슷한 손님들의 기록이 핵심 기준입니다.</p>
+        <p><strong>2단계 (거름망 2):</strong> 뽑힌 수백 권을 한 권씩 더 자세히 보고 “이 손님에게 지금 어울리는 순서”로 다시 정렬합니다. 시간대·기기·요일 같은 맥락도 여기서 들어옵니다.</p>
+        <p><strong>3단계 (서가):</strong> 정렬된 상위 수십 권만 실제 책장에 진열됩니다. 손님이 보는 화면은 이 진열입니다.</p>
+      </div>
+
+      <h3>3.2 1단계 — 후보 생성 (candidate generation)</h3>
+
+      <p>이 단계의 일은 “수십억 영상 중에서 일단 후보 수백 개를 뽑는 것”입니다. 이때 핵심 신호는 <strong>“비슷한 사용자들이 본 영상”</strong>입니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">The candidate generation network only provides broad personalization via collaborative filtering. The similarity between users is expressed in terms of coarse features such as IDs of video watches, search query tokens and demographics.</blockquote>
+        <p class="bquote-ko">후보 생성 신경망은 <strong>협업 필터링(collaborative filtering)을 통해 큰 틀의 개인화</strong>만 합니다. 사용자 간의 유사도는 “본 영상의 ID”, “검색어 단어”, “인구통계(성별·나이·지역·기기 등)” 같은 굵직한 특성으로 표현됩니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Covington et al., RecSys 2016</span>
+          <span class="age old">과거 정보 (2016 모델)</span>
+        </div>
+      </div>
+
+      <div class="glossary-inline">
+        <strong>협업 필터링 (collaborative filtering)</strong> — “나와 비슷한 취향의 사람들이 본 것”을 추천하는 가장 오래된 추천 방법. “이 영상을 본 사람들이 다음에 본 영상”도 비슷한 발상입니다.
+      </div>
+
+      <p>같은 발상을 Goodrow는 일상 언어로 풉니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Our system then compares your viewing habits with those that are similar to you and uses that information to suggest other content you may want to watch. So if you like tennis videos and our system notices that others who like the same tennis videos as you also enjoy jazz videos, you may be recommended jazz videos, even if you've never watched a single one before.</blockquote>
+        <p class="bquote-ko">시스템은 당신의 시청 습관을 당신과 비슷한 사람들의 습관과 비교해, 당신이 보고 싶어 할 만한 다른 영상을 제안합니다. 그래서 만약 당신이 테니스 영상을 좋아하고, 시스템이 “당신과 같은 테니스 영상을 좋아하는 다른 사람들이 재즈 영상도 즐긴다”는 사실을 발견하면, <strong>당신이 재즈 영상을 단 한 번도 본 적이 없어도 재즈 영상이 추천될 수 있습니다</strong>.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효 (원리 차원)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">중요한 시사점</span>
+        <p>이 한 문장이 “같은 주제 영상끼리만 경쟁한다”는 흔한 오해를 깹니다. 후보군에는 <strong>당신과 닮은 사람들이 본 모든 영상</strong>이 들어올 수 있습니다 — 같은 채널이든 다른 주제든 상관없이. 그래서 크리에이터에게 중요한 것은 “어떤 시청자가 내 영상을 보고 만족했는가”입니다. 그 시청자와 비슷한 사람들의 추천 후보에 자동으로 내 영상이 들어가기 때문입니다.</p>
+      </div>
+
+      <h4>“신선도” 신호 — 새 영상이라는 이유로 받는 보너스</h4>
+
+      <p>크리에이터 입장에서 중요한 부분이라 따로 짚습니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">"Example Age" Feature: Many hours worth of videos are uploaded each second to YouTube. Recommending this recently uploaded ('fresh') content is extremely important for YouTube as a product. … we feed the age of the training example as a feature during training. At serving time, this feature is set to zero (or slightly negative) to reflect that the model is making predictions at the very end of the training window.</blockquote>
+        <p class="bquote-ko">우리는 “Example Age(예시의 나이)”라는 특성을 만들었습니다. 유튜브에는 매 초마다 수시간 분량의 영상이 올라오기 때문에, <strong>새로 올라온(=신선한) 영상을 추천하는 것</strong>이 제품의 핵심입니다. 우리는 학습 데이터의 “나이”를 모델에 입력 특성으로 넣고, 실제 추천을 할 때는 이 값을 0(또는 약간 음수)으로 설정해 “지금 막 학습이 끝난 시점”으로 모델이 예측하도록 합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Covington et al., RecSys 2016</span>
+          <span class="age old">과거 정보 (2016 모델 — 정확한 구현은 변화 가능성)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">크리에이터에게 의미하는 것</span>
+        <p>알고리즘은 “새로 올라온 영상”에 일정 가중치를 줍니다. 그래서 <strong>정기 업로드</strong>가 (감으로 말하는 게 아니라 실제로 모델 구조 안에서) 도움이 됩니다. 단, 신선도는 후보 생성 단계의 여러 신호 중 “하나”이며, 만족도 신호를 이기진 않습니다.</p>
+      </div>
+
+      <h3>3.3 2단계 — 랭킹 (ranking)</h3>
+
+      <p>1단계에서 뽑힌 수백 개의 후보 각각에 <strong>점수</strong>를 매겨 순위를 정하는 단계입니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Presenting a few "best" recommendations in a list requires a fine-level representation to distinguish relative importance among candidates with high recall. The ranking network accomplishes this task by assigning a score to each video according to a desired objective function using a rich set of features.</blockquote>
+        <p class="bquote-ko">“가장 좋은” 추천 몇 개를 골라 목록으로 보여주려면, 후보들 사이의 미묘한 우열을 잡아낼 수 있어야 합니다. <strong>랭킹 신경망</strong>은 후보 영상 각각에 <strong>풍부한 특성을 활용해 점수를 매김</strong>으로써 이 일을 합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Covington et al., RecSys 2016</span>
+          <span class="age stable">현재 유효 (랭킹 단계가 존재한다는 사실은 일관)</span>
+        </div>
+      </div>
+
+      <h4>랭킹은 “여러 목표”를 동시에 봅니다</h4>
+
+      <p>2019년 Zhao 등의 논문은 랭킹이 단일 점수가 아니라 <strong>여러 목표를 합친 점수</strong>임을 명시합니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Our ranking system learns from two types of user feedback: 1) engagement behaviors, such as clicks and watches; 2) satisfaction behaviors, such as likes and dismissals.</blockquote>
+        <p class="bquote-ko">우리 랭킹 시스템은 두 종류의 사용자 피드백을 학습합니다: ① <strong>참여 행동(engagement)</strong> — 클릭, 시청 등 ② <strong>만족 행동(satisfaction)</strong> — 좋아요, 관심 없음(dismiss) 등.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-zhao-2019"><span class="cite-tier t2">T2</span> zhao-2019</a>
+          <span>Zhao et al., RecSys 2019</span>
+          <span class="age old">과거 정보 (2019 모델 — 원리는 그 후 자료에서 재확인)</span>
+        </div>
+      </div>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">For each candidate, we take the input of these multiple predictions, and output a combined score using a combination function in the form of weighted multiplication. The weights are manually tuned to achieve best performance on both user engagements and user satisfactions.</blockquote>
+        <p class="bquote-ko">각 후보 영상에 대해 우리는 여러 개의 예측값을 입력으로 받아, <strong>가중 곱셈(weighted multiplication) 형태의 결합 함수</strong>로 하나의 종합 점수를 출력합니다. 가중치는 <strong>참여와 만족 양쪽에서 최선의 성능이 나오도록 사람이 직접 튜닝</strong>합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-zhao-2019"><span class="cite-tier t2">T2</span> zhao-2019</a>
+          <span>Zhao et al., RecSys 2019</span>
+          <span class="age old">과거 정보 (2019 모델)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">중요한 시사점 두 개</span>
+        <p>① 랭킹 점수는 <strong>단일 값이 아니라 “여러 예측의 곱”</strong>입니다. 그래서 “좋아요만 많이 받으면 된다” 같은 단순 전략은 통하지 않습니다.</p>
+        <p>② 가중치는 <strong>사람이 직접 튜닝합니다</strong>. 알고리즘이 완전 자동이라는 흔한 오해와 달리, 유튜브 엔지니어가 “참여와 만족 사이에서 어디에 더 무게를 줄지”를 결정합니다.</p>
+      </div>
+
+      <h3>3.4 핵심 결정 — “시청 시간”이 “클릭”을 이긴 순간</h3>
+
+      <p>이 결정은 2012년에 일어났고, 그 후로 알고리즘의 본질을 결정했습니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">we learned back in 2011 that clicking on a video doesn't mean you actually watched it. … That's why we added in watchtime in 2012. … Ranking by click-through rate often promotes deceptive videos that the user does not complete ('clickbait') whereas watch time better captures engagement.</blockquote>
+        <p class="bquote-ko">우리는 2011년에 <strong>“클릭이 곧 시청은 아니다”</strong>라는 사실을 배웠습니다. 그래서 2012년에 시청 시간을 추가했습니다. <strong>클릭률(CTR)로 순위를 매기면 시청자가 끝까지 보지 않는 사기성 영상(흔히 ‘클릭베이트’)이 자주 1등으로 올라오기 때문</strong>입니다. 시청 시간은 진짜 참여를 더 잘 잡아냅니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Goodrow 2021 + Covington 2016 (동일 메시지)</span>
+          <span class="age stable">현재 유효 (“시청 시간 > 클릭” 원리는 그 이후로도 일관 확인됨)</span>
+        </div>
+      </div>
+
+      <p>이 결정의 대가는 컸습니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">When we first incorporated watchtime into recommendations, we saw an immediate 20% drop in views. But we believed that it was more important for us to deliver more value to viewers.</blockquote>
+        <p class="bquote-ko">우리가 시청 시간을 추천에 처음 도입했을 때, 즉시 <strong>조회수가 20% 감소</strong>했습니다. 하지만 우리는 시청자에게 더 큰 가치를 전달하는 것이 더 중요하다고 판단했습니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age history">역사적 변천 (2012년 결정)</span>
+        </div>
+      </div>
+
+      <h3>3.5 한 단계 더 — “가치 있는 시청 시간(valued watchtime)”</h3>
+
+      <p>시청 시간만으로도 부족했습니다. 늦은 밤에 의미 없이 본 영상까지 “좋은 시청 시간”으로 카운트되는 문제가 있었기 때문입니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Not all watchtime is equal. Sometimes I've stayed up late, watching random videos, when I could have instead been learning a new language on YouTube … We don't want viewers regretting the videos they spend time watching.</blockquote>
+        <p class="bquote-ko"><strong>모든 시청 시간이 같지는 않습니다</strong>. 저(Goodrow 본인)도 늦은 밤에 의미 없이 이런저런 영상을 본 적이 있는데, 그 시간에 유튜브로 새 언어를 배울 수도 있었을 겁니다. 우리는 시청자가 자신이 본 영상에 대해 후회하기를 원하지 않습니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효</span>
+        </div>
+      </div>
+
+      <p>그래서 도입된 것이 <strong>“가치 있는 시청 시간(valued watchtime)”</strong>입니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">To really make sure viewers are satisfied with the content they're watching, we measure what we call "valued watchtime"—the time spent watching a video that you consider valuable. We measure valued watchtime through user surveys that ask you to rate the video you watched from one to five stars … Only videos that you rate highly with four or five stars are counted as valued watchtime.</blockquote>
+        <p class="bquote-ko">시청자가 본 영상에 진짜로 만족했는지를 확인하기 위해, 우리는 <strong>“가치 있는 시청 시간(valued watchtime)”</strong>이라는 지표를 사용합니다. 이는 “당신이 가치 있다고 여기는 영상에 쓴 시간”입니다. <strong>1–5점 별점 설문조사</strong>로 측정하며, <strong>4–5점 평점을 받은 영상만</strong> “가치 있는 시청 시간”으로 카운트됩니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효 (원리, 추정 수치는 변경 가능)</span>
+        </div>
+      </div>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Of course, not everyone fills out a survey on every video they watch. Based on the responses we do get, we've trained a machine learning model to predict potential survey responses for everyone.</blockquote>
+        <p class="bquote-ko">물론 모두가 모든 영상에 설문을 다 채워주는 건 아닙니다. 그래서 우리는 <strong>받은 설문 응답을 바탕으로, 모든 사용자의 잠재적 설문 응답을 예측하는 머신러닝 모델을 훈련</strong>시켰습니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효 (원리 차원)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">이 부분이 결정적인 이유</span>
+        <p>당신이 별점 설문을 받지 않았더라도, <strong>유튜브는 “당신이 이 영상에 줄 만한 별점”을 예측하고 있습니다</strong>. 그 예측이 랭킹의 학습 라벨로 들어갑니다. 즉, <strong>“이 영상이 끝까지 봤을 때 시청자에게 후회를 주지 않을 것인가”</strong>가 알고리즘이 진짜로 잡으려는 신호입니다. 클릭과 시청 시간은 그 신호의 부분에 불과합니다.</p>
+      </div>
+
+      <h3>3.6 “이 영상을 화면 윗자리에 놓는 것” 자체의 영향 — 위치 편향</h3>
+
+      <p>2019년 Zhao 등의 논문은 또 다른 중요한 사실을 다룹니다: <strong>같은 영상이라도 화면 윗자리에 있으면 클릭이 약 4배 더 많이 일어난다</strong>는 사실입니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">It is common that users are inclined to clicking and watching videos displayed closer to the top of the list, regardless of their actual user utility — both in terms of relevance to the watched video as well as the users' preferences. Our goal is to remove such a position bias from the ranking model.</blockquote>
+        <p class="bquote-ko">사용자들은 흔히 <strong>화면 위쪽에 표시된 영상을 더 많이 클릭하고 시청합니다</strong> — 그 영상이 실제로 자기 취향에 맞는지 여부와 관계없이. 우리 목표는 랭킹 모델에서 이 <strong>위치 편향(position bias)</strong>을 제거하는 것입니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-zhao-2019"><span class="cite-tier t2">T2</span> zhao-2019</a>
+          <span>Zhao et al., RecSys 2019</span>
+          <span class="age old">과거 정보 (2019 모델 — 보정 기법 자체는 진화 가능)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">크리에이터에게 의미하는 것</span>
+        <p>이 사실은 “학습 단계의 알고리즘이 ‘위쪽 자리 = 좋은 영상’으로 잘못 배우는 일을 막기 위한” 보정에 관한 것입니다. 시청자에게 노출된 영상의 클릭률(CTR)을 단순 비교할 때, <strong>“1번 자리의 8% CTR”과 “9번 자리의 2% CTR”은 비슷한 영상일 수 있습니다</strong>. 그래서 알고리즘이 위치를 “신호가 아니라 노이즈”로 학습한다는 사실을 알아두면, 자기 영상의 CTR을 해석할 때도 유용합니다.</p>
+      </div>
+
+    </section>
+
+    <!-- =============================================================
+         §4. 내 영상의 노출을 어떻게 늘리나?
+         ============================================================= -->
+    <section id="q4">
+      <span class="section-num">§ 4 · 어떻게 늘리나</span>
+      <h2>내 영상의 노출을 어떻게 늘리나? — 공식 자료가 인정한 메커니즘만</h2>
+      <p class="lead">이 절은 “SEO 팁”이 아닙니다. <strong>유튜브 본사 또는 유튜브 엔지니어가 공식 자료에서 직접 말한</strong> 노출 메커니즘만을 추려, 크리에이터 입장에서 의미가 무엇인지 설명합니다.</p>
+
+      <div class="callout warn">
+        <span class="callout-label">시작 전 확인할 것</span>
+        <p>“이렇게 하면 노출이 N배 늘어난다” 같은 공식은 공식 자료 어디에도 없습니다. 누가 단정적으로 말한다면 추측이거나 옛 정보일 가능성이 큽니다. 아래 내용은 <strong>“어떤 종류의 행동이 알고리즘 학습에 어떻게 작용하는가”의 원리</strong>입니다.</p>
+      </div>
+
+      <h3>4.1 먼저 — “노출”을 세 단계로 쪼개자</h3>
+
+      <p>“노출수”라는 한 단어 안에 사실 세 가지가 섞여 있습니다. 단계마다 영향을 주는 요인이 다릅니다.</p>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div>
+            <h4>(a) 후보 진입</h4>
+            <p>당신 영상이 누군가의 추천 후보 “수백 개” 안에 들어가는 것. 여기 못 들면 그 사람에게는 영원히 안 보입니다.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>(b) 임프레션 (썸네일 노출)</h4>
+            <p>후보 중에서 점수가 높아 실제로 시청자 화면에 썸네일이 뜨는 것. 보통 “노출수”라고 부르는 그 숫자입니다.</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>(c) 클릭 후 시청</h4>
+            <p>썸네일을 클릭해서 실제로 보기 시작하는 것. 그리고 얼마나 오래·만족스럽게 보는가.</p>
+          </div>
+        </div>
+      </div>
+
+      <p>크리에이터 행동은 단계마다 다르게 작용합니다. 이걸 섞어서 생각하면 “썸네일 디자인만 바꾸면 노출이 늘 거야” 같은 잘못된 결론으로 빠집니다. (썸네일은 ‘b → c’에만 영향을 주고 ‘a’에는 영향을 주지 않습니다.)</p>
+
+      <h3>4.2 (a) 후보 진입을 늘리는 신호</h3>
+
+      <p>이 단계의 핵심은 <strong>“이 사용자와 비슷한 사람들이 내 채널/영상을 보았는가”</strong>입니다. 그래서 가장 강력한 자산은 <strong>채널 단위 시청자 기록</strong>입니다.</p>
+
+      <p>2016년 Covington 등의 논문이 이 점을 분명히 합니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">The most important signals are those that describe a user's previous interaction with the item itself and other similar items. … consider the user's past history with the channel that uploaded the video being scored — how many videos has the user watched from this channel? When was the last time the user watched a video on this topic?</blockquote>
+        <p class="bquote-ko"><strong>가장 중요한 신호는 사용자가 그 영상 자체 또는 비슷한 영상과 과거에 어떻게 상호작용했는가</strong>입니다. 예를 들어 점수를 매기는 영상을 올린 채널에 대한 사용자의 과거 기록을 보세요 — <strong>이 사용자는 이 채널의 영상을 몇 개나 보았는가? 이 주제의 영상을 가장 최근에 본 게 언제인가?</strong></p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Covington et al., RecSys 2016</span>
+          <span class="age stable">현재 유효 (“채널 단위 누적”이 핵심 신호라는 원리)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">행동으로 옮기면</span>
+        <p>한 시청자가 당신 채널 영상을 <strong>여러 개 본 적이 있다</strong>면, 그 시청자에게는 당신의 새 영상이 후보에 들기 쉬워집니다. 즉 노출은 <strong>한 영상 단위가 아니라 채널 단위로 쌓이는 자산</strong>입니다. 그래서 “한 영상으로 한 방”보다 “같은 주제로 꾸준히 영상 여러 개”가 알고리즘 구조에 맞습니다.</p>
+      </div>
+
+      <h4>“시리즈/연재” 패턴이 강한 신호인 이유</h4>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Natural consumption patterns of videos typically lead to very asymmetric co-watch probabilities. Episodic series are usually watched sequentially and users often discover artists in a genre beginning with the most broadly popular before focusing on smaller niches.</blockquote>
+        <p class="bquote-ko">사람들의 자연스러운 시청 패턴은 <strong>매우 비대칭적인 “함께 시청” 확률</strong>로 이어집니다. <strong>연재물(에피소드 시리즈)은 보통 순서대로 시청</strong>되고, 사용자가 어떤 장르를 발견할 때도 가장 대중적인 것에서 시작해 점점 더 작은 틈새로 좁혀가는 패턴이 흔합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Covington et al., RecSys 2016</span>
+          <span class="age stable">현재 유효 (“시청은 시퀀스다”라는 원리)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">행동으로 옮기면</span>
+        <p>한 영상을 본 시청자가 자연스럽게 <strong>“다음 편”</strong>을 보게 되는 구조(시리즈, 연속물, 단계별 가이드)는 알고리즘이 “함께 시청” 확률을 높게 학습하게 만듭니다. 그 결과 1편을 본 사람의 추천 후보에 2편이 들어가기 쉬워집니다. <strong>플레이리스트·시리즈 제목·통일된 썸네일 디자인</strong>이 효과가 있다는 통념은 이 원리와 맞닿아 있습니다 (단, 정확한 가중치는 비공개).</p>
+      </div>
+
+      <h4>“신선도(freshness)” 신호</h4>
+
+      <p><a href="#q3">§3.2에서 본 Example Age 특성</a>이 여기에 해당합니다. 정기 업로드는 “감”이 아니라 모델 구조 차원에서 의미가 있습니다.</p>
+
+      <h3>4.3 (b) 임프레션을 늘리는 신호</h3>
+
+      <p>후보에 들어왔다면, 그 다음은 “수백 개 중에서 점수 상위에 들어가는가”입니다. 이 단계의 핵심 신호도 채널 단위 시청자 누적 기록입니다 (§4.2 참조).</p>
+
+      <p>한 가지 흥미로운 추가 신호가 있습니다 — <strong>“임프레션 받고도 클릭 안 한 영상”은 자동으로 다음번 노출에서 밀린다</strong>는 점입니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Features describing the frequency of past video impressions are also critical for introducing 'churn' in recommendations (successive requests do not return identical lists). If a user was recently recommended a video but did not watch it then the model will naturally demote this impression on the next page load.</blockquote>
+        <p class="bquote-ko">과거 임프레션 빈도를 나타내는 특성도 추천의 <strong>“churn”(같은 목록이 계속 안 뜨도록 하는 것)</strong>에 핵심적입니다. 사용자가 최근에 어떤 영상을 추천받았는데 보지 않았다면, 다음 페이지 로드 시 모델은 <strong>자연스럽게 이 영상의 노출을 낮춥니다</strong>.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>
+          <span>Covington et al., RecSys 2016</span>
+          <span class="age stable">현재 유효 (“반복 노출 회피”는 일반 추천 시스템 원리)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">행동으로 옮기면</span>
+        <p>그래서 <strong>첫 임프레션의 클릭률(CTR)</strong>이 단순 “예쁜 통계 지표”가 아니라 진짜로 중요합니다. CTR이 낮으면 알고리즘이 “이 시청자는 이 영상에 관심 없다”고 학습해서 후속 임프레션을 줄입니다. 단, <strong>위치 편향 보정(§3.6)</strong>이 있으므로, 화면 아래쪽 자리의 낮은 CTR은 알고리즘 입장에서 그렇게 나쁘게 평가되지 않을 수 있습니다.</p>
+      </div>
+
+      <h3>4.4 (c) 클릭 후 시청을 늘리는 신호 — 영상 품질의 본질</h3>
+
+      <p>임프레션이 노출 “결과”라면, 클릭 후 시청 단계는 <strong>다음 영상의 임프레션을 결정하는 “원인”</strong>입니다. 이 단계의 신호가 결국 시스템 전체에 누적되어 다음 임프레션·후보 진입을 좌우합니다.</p>
+
+      <p>여기서 작동하는 신호는 §3에서 본 두 카테고리입니다.</p>
+
+      <div class="do-dont">
+        <div class="do-dont-card do">
+          <h4>참여(engagement) 신호</h4>
+          <ul>
+            <li><strong>시청 시간</strong> — 끝까지 본 비율(retention)이 핵심</li>
+            <li>연속 재생 — 이 영상 다음 영상까지 본 세션 길이</li>
+            <li>다시보기·다음 보기 클릭</li>
+          </ul>
+        </div>
+        <div class="do-dont-card do">
+          <h4>만족(satisfaction) 신호</h4>
+          <ul>
+            <li><strong>4–5점 평점</strong> (직접 설문 + ML 예측)</li>
+            <li>좋아요·공유</li>
+            <li>“관심 없음” / dismiss 회피</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>여기서 가장 강한 한 마디는 다시 Goodrow의 글에서 나옵니다. 알고리즘 변경의 두 가지 결정적 사례입니다.</p>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">When we demoted salacious or tabloid-type content we saw that watchtime actually increased by 0.5% percent over the course of 2.5 months, relative to when we didn't place any limits.</blockquote>
+        <p class="bquote-ko">우리가 <strong>선정적·황색언론(타블로이드)식 콘텐츠의 노출을 낮추자, 시청 시간이 오히려 2.5개월 동안 0.5% 증가</strong>했습니다 — 아무 제한도 두지 않았던 때와 비교해서.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age history">역사적 변천 (2015 변경 결과)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">시사점</span>
+        <p>자극적 콘텐츠는 단기적으로는 클릭을 끌어모으지만, <strong>유튜브 알고리즘은 “시청자가 곧 떠나거나 후회하는 영상”을 자동으로 시스템 전체 차원에서 막도록 설계</strong>되어 있습니다. 단기 클릭률만 보고 자극 전략을 쓰면, 채널 전체의 만족도 학습이 누적되어 장기 노출이 줄 수 있습니다.</p>
+      </div>
+
+      <h3>4.5 도움이 되지 <em>않는</em> 것 — 공식 자료가 명시</h3>
+
+      <div class="do-dont">
+        <div class="do-dont-card dont">
+          <h4>도움이 되지 않는 것</h4>
+          <ul>
+            <li><strong>클릭베이트 썸네일·제목.</strong> 2011년부터 알고리즘이 이 패턴을 차단하기 위해 진화해왔습니다. 단기 클릭을 늘려도 시청 완료율이 낮으면 즉시 학습됩니다 (<a class="cite" href="#src-covington-2016"><span class="cite-tier t2">T2</span> covington-2016</a>).</li>
+            <li><strong>선정적·자극적 콘텐츠.</strong> 2015년부터 추천에서 demote (<a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>).</li>
+            <li><strong>트렌딩 키워드만 따라가기.</strong> Covington 2016은 “사용자의 직전 검색 쿼리는 후보 생성 입력에서 의도적으로 제거된다”고 명시 — 검색 트렌드는 검색 결과에는 영향 주지만 <strong>추천 시스템에 그대로 흘러들지는 않습니다</strong>.</li>
+            <li><strong>유료 노출.</strong> 광고 외에는 존재하지 않습니다. YouTube Help: “YouTube doesn't accept payment for better placement within organic search results.”</li>
+          </ul>
+        </div>
+        <div class="do-dont-card do">
+          <h4>공식 자료가 인정하는 효과적인 것</h4>
+          <ul>
+            <li><strong>채널 단위 시청자 누적.</strong> 한 시청자가 내 채널 영상을 여러 개 보면, 그 시청자에게 새 영상 노출이 자동으로 강해집니다.</li>
+            <li><strong>시리즈/연재 구조.</strong> 자연스러운 다음 편 시청 패턴.</li>
+            <li><strong>정기 업로드 (신선도).</strong> Example Age 특성이 새 영상에 가중치를 부여.</li>
+            <li><strong>높은 retention.</strong> 시청자가 끝까지 보는 비율.</li>
+            <li><strong>만족도 신호.</strong> 좋아요·공유·“관심 없음” 회피.</li>
+            <li><strong>채널의 전문성·권위 시그널.</strong> 특히 검색 노출에서 (§6 참조).</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>4.6 실행 체크리스트 (공식 자료 기반)</h3>
+
+      <p>위 내용을 크리에이터가 실제로 점검할 수 있는 항목으로 정리합니다. 단, <strong>이 체크리스트의 효과 크기는 공식 자료에 수치로 안 적혀 있습니다</strong>. 원리적으로 알고리즘 구조와 정렬된 행동입니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:18%;">단계</th>
+              <th style="width:30%;">자기 점검 질문</th>
+              <th style="width:35%;">왜 도움이 되는가 (메커니즘)</th>
+              <th>출처</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>(a) 후보 진입</td>
+              <td>한 시청자가 내 채널 영상을 평균 몇 개 보았는가?</td>
+              <td>채널 단위 누적 시청 기록은 가장 강한 랭킹 신호 중 하나</td>
+              <td><span class="cite"><span class="cite-tier t2">T2</span> covington-2016</span></td>
+            </tr>
+            <tr>
+              <td>(a) 후보 진입</td>
+              <td>1편→2편→3편으로 이어지는 자연스러운 시청 순서가 있는가?</td>
+              <td>“에피소드 시리즈는 순서대로 시청된다”는 강한 비대칭 신호</td>
+              <td><span class="cite"><span class="cite-tier t2">T2</span> covington-2016</span></td>
+            </tr>
+            <tr>
+              <td>(a) 후보 진입</td>
+              <td>업로드 주기가 일정한가? 한 달에 몇 개?</td>
+              <td>Example Age 특성이 신선한 영상에 가중치 부여</td>
+              <td><span class="cite"><span class="cite-tier t2">T2</span> covington-2016</span></td>
+            </tr>
+            <tr>
+              <td>(b) 임프레션</td>
+              <td>첫 24–48시간 CTR이 평소 채널 평균 대비 어떤가?</td>
+              <td>임프레션 받고 클릭 안 된 영상은 자동 demote</td>
+              <td><span class="cite"><span class="cite-tier t2">T2</span> covington-2016</span></td>
+            </tr>
+            <tr>
+              <td>(c) 시청</td>
+              <td>average view duration(평균 시청 시간)이 영상 길이 대비 몇 %인가?</td>
+              <td>retention은 watch time의 직접 입력</td>
+              <td><span class="cite"><span class="cite-tier t2">T2</span> covington-2016</span></td>
+            </tr>
+            <tr>
+              <td>(c) 시청</td>
+              <td>좋아요·공유·저장 비율(per 1k views)이 채널 평균 대비 어떤가?</td>
+              <td>만족도(satisfaction) 카테고리의 핵심 신호</td>
+              <td><span class="cite"><span class="cite-tier t2">T2</span> zhao-2019</span> + <span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span></td>
+            </tr>
+            <tr>
+              <td>(c) 시청</td>
+              <td>“관심 없음” / dismiss 비율이 평소보다 높은가?</td>
+              <td>dismiss는 강한 음의 만족도 신호</td>
+              <td><span class="cite"><span class="cite-tier t2">T2</span> zhao-2019</span></td>
+            </tr>
+            <tr>
+              <td>(c) 시청</td>
+              <td>4–5점 평점 설문에 노출됐을 때 비율은? (직접 측정 어려움 — 간접 신호로 만족도 댓글)</td>
+              <td>valued watchtime의 직접 입력 + ML 예측의 기반</td>
+              <td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">A/B 타이틀 테스트 — 2025년 신기능</span>
+        <p>2025년 9월 Made on YouTube 발표에 따르면, <strong>YouTube Studio에 A/B 타이틀 테스트 기능</strong>이 추가됐습니다. 자기 영상의 제목/썸네일 변형이 CTR과 시청 시간에 어떤 영향을 주는지 공식 도구로 비교할 수 있습니다 — “감”이 아니라 데이터로. (<a class="cite" href="#src-moy-2025"><span class="cite-tier t1">T1</span> moy-2025</a> · <span class="age stable">현재 유효</span>)</p>
+      </div>
+
+    </section>
+
+    <!-- =============================================================
+         §5. 알고리즘이 노출을 막는 경우
+         ============================================================= -->
+    <section id="q5">
+      <span class="section-num">§ 5 · 막는 경우</span>
+      <h2>알고리즘이 <em>노출을 막는</em> 경우 — 무엇이 무엇을 이기는가</h2>
+      <p class="lead">아무리 시청 시간과 만족도 신호가 강해도 노출이 막히는 영역이 있습니다. 이 영역은 “신호 합계 점수”와 무관하게 작동합니다.</p>
+
+      <h3>5.1 두 가지 카테고리 — 권위(authoritative) vs 경계선(borderline)</h3>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">We're able to do this by using classifiers to identify whether a video is "authoritative" or "borderline". These classifications rely on human evaluators who assess the quality of information in each channel or video. … We also rely on certified experts, such as medical doctors when content involves health information.</blockquote>
+        <p class="bquote-ko">우리는 영상이 <strong>“권위 있는(authoritative)”</strong> 것인지 <strong>“경계선상의(borderline)”</strong> 것인지를 분류기로 판별합니다. 이 분류는 <strong>각 채널과 영상의 정보 품질을 평가하는 인간 평가자들</strong>에게 의존합니다. 또한 의료 정보처럼 특정 분야에서는 <strong>의사 같은 인증된 전문가</strong>에게 의뢰합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효 (인간 평가자 + 분류기 구조는 일관)</span>
+        </div>
+      </div>
+
+      <h3>5.2 “경계선상의 콘텐츠(borderline)”란?</h3>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Borderline content — that is content that comes close to, but doesn't quite violate our Community Guidelines. This includes conspiracy theory videos ('the moon landing was faked') or other content that spreads misinformation ('orange juice can cure cancer').</blockquote>
+        <p class="bquote-ko">경계선상의 콘텐츠란 <strong>커뮤니티 가이드라인을 위반하지는 않지만 거의 위반에 가까운 콘텐츠</strong>를 말합니다. 음모론 영상(“달 착륙은 조작이다”)이나 다른 형태의 잘못된 정보(“오렌지 주스가 암을 치료한다”)가 여기에 해당합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효</span>
+        </div>
+      </div>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">Any video classified borderline is demoted in recommendations.</blockquote>
+        <p class="bquote-ko"><strong>경계선상으로 분류된 모든 영상은 추천에서 강등(demote)됩니다.</strong></p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효</span>
+        </div>
+      </div>
+
+      <h3>5.3 demote의 실제 효과 (수치)</h3>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <p class="stat-value">70%</p>
+          <p class="stat-label">borderline 콘텐츠 시청 시간 감소</p>
+          <p class="stat-source">2019 미국, 비구독 추천 기준 · <a href="#src-goodrow-2021" class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</a></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-value">&lt; 1%</p>
+          <p class="stat-label">추천에서 오는 borderline 시청 비율</p>
+          <p class="stat-source">2021 시점 · <a href="#src-goodrow-2021" class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</a></p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-value">&lt; 0.5%</p>
+          <p class="stat-label">유튜브가 목표로 하는 비율</p>
+          <p class="stat-source">2021 시점 목표 · <a href="#src-goodrow-2021" class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</a></p>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <span class="callout-label">시점 주의</span>
+        <p>이 세 수치는 모두 <strong>2021년 발표 당시</strong> 또는 그 이전 데이터 기준입니다. 2026년 현재의 정확한 수치는 후속 자료에서 공개된 적이 없습니다. 다만 “borderline = demote”라는 정책 방향 자체는 변하지 않았습니다.</p>
+      </div>
+
+      <h3>5.4 demote vs remove — 무엇이 다른가</h3>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">With all that, why don't we simply remove borderline content? Misinformation tends to shift and evolve rapidly, and unlike areas like terrorism or child safety, often lacks a clear consensus. Also, misinformation can vary depending on personal perspective and background. We recognize that sometimes, this means leaving up controversial or even offensive content.</blockquote>
+        <p class="bquote-ko">그러면 왜 그냥 경계선상의 콘텐츠를 <strong>삭제</strong>하지 않는가? 잘못된 정보는 빠르게 바뀌고 진화하며, 테러나 아동 안전 같은 영역과 달리 <strong>명확한 합의가 부족한 경우가 많기 때문</strong>입니다. 또 잘못된 정보는 개인 관점과 배경에 따라 다르게 보일 수도 있습니다. 그래서 때로는 논쟁적이거나 불쾌한 콘텐츠를 그대로 두기로 한다는 점을 우리는 인정합니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>
+          <span>Goodrow, 2021-09-15</span>
+          <span class="age stable">현재 유효 (정책 방향)</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>조치</th>
+              <th>대상</th>
+              <th>효과</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Remove</strong></td>
+              <td>커뮤니티 가이드라인 직접 위반</td>
+              <td>영상 자체가 삭제됨</td>
+            </tr>
+            <tr>
+              <td><strong>Demote</strong></td>
+              <td>경계선상(borderline) — 정책 위반은 아님</td>
+              <td>영상은 남지만 추천 노출이 크게 줄어듦</td>
+            </tr>
+            <tr>
+              <td><strong>Promote</strong></td>
+              <td>권위 있는(authoritative) — 뉴스/건강/금융/과학</td>
+              <td>해당 분야 검색·뉴스 슬롯에서 가산점</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>5.5 신호 vs 책임 — 어느 쪽이 이기는가</h3>
+
+      <p>이 보고서에서 가장 결정적인 한 문장이라고 봅니다.</p>
+
+      <div class="pull">
+        <blockquote>While clicks, watchtime, user surveys, shares, likes and dislikes are important signals that inform our system, they can be overruled by our commitment to meeting our responsibility to the YouTube community and to society.</blockquote>
+        <cite>— Cristos Goodrow (YouTube), 2021</cite>
+      </div>
+
+      <p class="measure"><strong>한국어 번역:</strong> 클릭, 시청 시간, 설문, 공유, 좋아요, 싫어요는 시스템에 중요한 신호이지만, 그 신호들조차 <strong>YouTube 커뮤니티와 사회에 대한 우리의 책임 의무에 의해 덮어쓰일 수 있습니다</strong>.</p>
+
+      <div class="callout interp">
+        <span class="callout-label">이 한 문장의 함의</span>
+        <p>아무리 클릭률·시청 시간·좋아요가 높아도, 그 영상이 borderline으로 분류되면 노출이 막힙니다. 즉 “좋은 숫자”가 “책임 정책”을 이길 수 없습니다. 그래서 <strong>“알고리즘이 자동이라 사람의 개입이 없다”는 통념은 틀린 것</strong>입니다. 사람이 만든 평가 가이드라인과 책임 정책이 모든 신호 위에 있습니다.</p>
+      </div>
+
+      <h3>5.6 AI slop — 2026년 새로 추가된 demote 카테고리</h3>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">The rise of AI has raised concerns about low-quality content, aka "AI slop." As an open platform, we allow for a broad range of free expression while ensuring YouTube remains a place where people feel good spending their time. To reduce the spread of low quality AI content, we're actively building on our established systems that have been very successful in combatting spam and clickbait, and reducing the spread of low quality, repetitive content.</blockquote>
+        <p class="bquote-ko">AI의 부상으로 <strong>저품질 콘텐츠, 일명 “AI 슬롭(AI slop)”</strong>에 대한 우려가 생겼습니다. 우리는 열린 플랫폼으로서 폭넓은 표현의 자유를 허용하지만, 동시에 유튜브가 사람들이 시간을 보내기에 좋은 곳으로 남도록 보장합니다. 저품질 AI 콘텐츠의 확산을 줄이기 위해, 우리는 <strong>스팸과 클릭베이트 차단에 매우 성공적이었던 기존 시스템을 확장하는 방식으로 적극 대응</strong>하고 있습니다 — 저품질의, 반복적인 콘텐츠 확산을 줄이기 위한 시스템입니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-mohan-2026"><span class="cite-tier t1">T1</span> mohan-2026</a>
+          <span>Neal Mohan (CEO), 2026-01-21</span>
+          <span class="age stable">현재 유효 (최신 자료)</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">시사점 — “AI 콘텐츠 자체는 금지가 아니다”</span>
+        <p>유튜브는 AI 생성물 자체를 금지하지 않습니다. 단:</p>
+        <ul style="margin-top:0.5rem;">
+          <li>사실적 합성 콘텐츠는 <strong>공개 라벨 의무</strong>가 있습니다.</li>
+          <li>유튜브의 AI 도구로 만든 콘텐츠에는 <strong>SynthID 워터마크</strong>가 자동 부착됩니다.</li>
+          <li><strong>저품질·반복적</strong> AI 콘텐츠는 스팸·클릭베이트 차단 시스템을 통해 demote됩니다.</li>
+        </ul>
+        <p style="margin-top:0.5rem;">즉 “AI를 썼다”가 demote 기준이 아니라, “저품질·반복적”이 기준입니다.</p>
+      </div>
+
+    </section>
+
+    <!-- =============================================================
+         §6. 검색은 어떻게 다른가?
+         ============================================================= -->
+    <section id="q6">
+      <span class="section-num">§ 6 · 검색</span>
+      <h2>검색은 추천과 어떻게 다른가?</h2>
+      <p class="lead">유튜브 검색은 추천 알고리즘과 <strong>다른 시스템</strong>입니다. 사용자가 직접 입력한 단어가 있다는 점이 결정적 차이입니다.</p>
+
+      <h3>6.1 검색 랭킹의 “3대 요소”</h3>
+
+      <p>YouTube Help의 공식 도움말은 검색 랭킹이 세 가지를 기준으로 결정된다고 명시합니다.</p>
+
+      <div class="flow">
+        <div class="flow-step">
+          <div>
+            <h4>관련성 (Relevance)</h4>
+            <p>제목, 태그, 설명, 영상 내용이 검색어와 얼마나 잘 맞는가.</p>
+            <p style="font-family:var(--font-serif); font-style:italic; color:var(--ink-mute);">"how well the title, tags, description, and video content match your search query"</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>참여도 (Engagement)</h4>
+            <p>특정 쿼리에 대해 그 영상의 전체적인 사용자 참여(특히 그 쿼리에서의 시청 시간).</p>
+            <p style="font-family:var(--font-serif); font-style:italic; color:var(--ink-mute);">"overall user engagement, such as the watch time of a particular video for a particular query"</p>
+          </div>
+        </div>
+        <div class="flow-step">
+          <div>
+            <h4>품질 (Quality)</h4>
+            <p>해당 주제에 대해 어떤 채널이 <strong>전문성·권위·신뢰성</strong>을 보여주는지 판별하는 신호.</p>
+            <p style="font-family:var(--font-serif); font-style:italic; color:var(--ink-mute);">"signals that can help determine which channels demonstrate expertise, authoritativeness, and trustworthiness on a given topic"</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bquote-meta" style="background:var(--bg-parchment); padding:0.75rem 1rem; border-radius:var(--r-md); margin:1rem 0;">
+        <a class="cite" href="#src-youtube-help-search"><span class="cite-tier t1">T1</span> youtube-help-search</a>
+        <span>YouTube Help 도움말 페이지 · 지속 업데이트</span>
+        <span class="age stable">현재 유효</span>
+      </div>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">The importance of these elements may shift depending on the type of search performed.</blockquote>
+        <p class="bquote-ko">이 세 요소의 중요도는 <strong>검색 유형에 따라 달라질 수 있습니다</strong>.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-youtube-help-search"><span class="cite-tier t1">T1</span> youtube-help-search</a>
+          <span class="age stable">현재 유효</span>
+        </div>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">행동으로 옮기면</span>
+        <p>검색 노출에서는 <strong>제목·설명·태그가 진짜로 중요합니다</strong> (추천 시스템과 달리). 다만 “키워드 채우기”가 아니라, 시청자가 실제로 검색할 만한 단어를 자연스럽게 포함하는 것이 핵심입니다. 그리고 검색 결과의 “Quality” 요소는 <strong>채널 단위 평판</strong>이라 단발 영상으론 점프할 수 없습니다 — 시간이 걸립니다.</p>
+      </div>
+
+      <h3>6.2 의료·뉴스·금융·과학은 다르게 작동한다</h3>
+
+      <div class="bquote">
+        <blockquote class="bquote-en" lang="ko" style="font-style:normal; font-family:var(--font-sans);">뉴스, 개인 금융, 의료 및 과학 정보와 같이 정확성과 높은 품질이 요구되는 주제의 경우 YouTube는 다양한 도구를 사용하여 고품질 콘텐츠를 우선적으로 표시합니다.</blockquote>
+        <p class="bquote-ko" style="border-top:1px dashed var(--line-faint); padding-top:0.5rem;">(원문 한국어 — 번역 생략)</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-howyoutubeworks-rec"><span class="cite-tier t1">T1</span> howyoutubeworks-rec</a>
+          <span>YouTube 공식 한국어 페이지</span>
+          <span class="age stable">현재 유효</span>
+        </div>
+      </div>
+
+      <p>특히 다음 자리에서는 <strong>“공신력 있는 출처”</strong>가 별도로 노출됩니다.</p>
+
+      <ul>
+        <li><strong>속보</strong> — 홈페이지에 자동으로 속보 섹션 노출</li>
+        <li><strong>주요 뉴스</strong> — 뉴스 검색 결과 상단에 별도 섹션</li>
+        <li><strong>건강 정보</strong> — 건강 검색 결과 상단에 공신력 있는 출처 우선</li>
+      </ul>
+
+      <div class="callout interp">
+        <span class="callout-label">의료·뉴스 카테고리 크리에이터에게</span>
+        <p>이 영역은 일반 카테고리와 작동 방식이 다릅니다. <strong>채널이 “authoritative”로 인정받지 못하면</strong>, 아무리 영상 품질이 높아도 검색 상단의 별도 슬롯에는 들어가지 않습니다. 권위 자격은 인간 평가자들이 판정하며, 명확한 신청 절차는 공식 자료에 없습니다. 의학·과학 분야는 “인증된 전문가(예: 의사)”의 평가에 의존한다고만 명시되어 있습니다 (<a class="cite" href="#src-goodrow-2021"><span class="cite-tier t1">T1</span> goodrow-2021</a>).</p>
+      </div>
+
+      <h3>6.3 검색 노출 — 유료 노출은 없다</h3>
+
+      <div class="bquote">
+        <blockquote class="bquote-en">YouTube doesn't accept payment for better placement within organic search results, nor do we treat content that is Google-owned more favorably than any other creator.</blockquote>
+        <p class="bquote-ko">YouTube는 <strong>유기적(organic) 검색 결과의 상단 자리에 대해 어떤 형태의 비용도 받지 않습니다</strong>. Google이 소유한 콘텐츠라고 해서 다른 크리에이터보다 우대하지도 않습니다.</p>
+        <div class="bquote-meta">
+          <a class="cite" href="#src-youtube-help-search"><span class="cite-tier t1">T1</span> youtube-help-search</a>
+          <span class="age stable">현재 유효</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =============================================================
+         §7. 지금도 유효한 것 vs 바뀌었을 수도 있는 것
+         ============================================================= -->
+    <section id="q7">
+      <span class="section-num">§ 7 · 시점</span>
+      <h2>지금도 유효한 것 vs 바뀌었을 수도 있는 것</h2>
+      <p class="lead">사용자의 가장 중요한 피드백 중 하나가 “2025년 이전 정보가 지금도 맞는지 어떻게 아느냐”였습니다. 이 절에서 정리합니다.</p>
+
+      <h3>7.1 알고리즘 진화 타임라인</h3>
+
+      <p>Goodrow가 직접 정리한 연도별 변화입니다. 모두 “과거의 일” 그 자체이므로 <span class="age history">역사적 변천</span> 배지로 통일합니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:8%;">연도</th>
+              <th>일어난 일</th>
+              <th>출처</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="year">2008</td><td>인기순 단일 “트렌딩” 페이지에서 출발. “요리 영상만 보는 사람에게도 스포츠·음악 영상이 추천되는” 시대.</td><td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span></td></tr>
+            <tr><td class="year">2011</td><td>저품질·자극적 영상을 추천에서 분류·차단하는 분류기 첫 도입. “클릭 ≠ 시청”이라는 사실 발견.</td><td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span></td></tr>
+            <tr><td class="year">2012</td><td><strong>시청 시간(watch time)을 핵심 신호로 채택</strong>. 즉시 조회수 20% 감소를 감수.</td><td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span></td></tr>
+            <tr><td class="year">2015</td><td>홈페이지에 자극적·황색언론식 콘텐츠가 등장하자 demote 정책 추가. 결과: 시청 시간 2.5개월 동안 0.5% 증가.</td><td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span></td></tr>
+            <tr><td class="year">2016</td><td>위험 상황의 미성년자가 등장하는 영상 예측·제외. Covington 등이 <strong>DNN 기반 2단계 구조 논문</strong> 공개.</td><td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span> · <span class="cite"><span class="cite-tier t2">T2</span> covington-2016</span></td></tr>
+            <tr><td class="year">2017</td><td>알고리즘의 공정성을 LGBTQ+ 등 보호 집단 차원에서 평가하기 시작.</td><td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span></td></tr>
+            <tr><td class="year">2019</td><td><strong>Borderline 콘텐츠 demote 정책 본격 시작</strong>. 미국 비구독 추천에서 borderline 시청 시간 70% 감소. Zhao 등이 <strong>multi-objective 랭킹 + MMoE + shallow tower 논문</strong> 공개.</td><td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span> · <span class="cite"><span class="cite-tier t2">T2</span> zhao-2019</span></td></tr>
+            <tr><td class="year">2021</td><td>Goodrow의 종합 정리 글 게시 (이 보고서의 핵심 1차 자료).</td><td><span class="cite"><span class="cite-tier t1">T1</span> goodrow-2021</span></td></tr>
+            <tr><td class="year">2022</td><td>Shorts 수익화 도입 (1,000 구독자 + 90일 1,000만 Shorts 조회 기준).</td><td><span class="cite"><span class="cite-tier t1">T1</span> moy-2022</span></td></tr>
+            <tr><td class="year">2023</td><td>Shorts 일 70억+ 조회 발표. Dream Screen, Aloud 등 AI 도구 도입 시작.</td><td><span class="cite"><span class="cite-tier t1">T1</span> moy-2023</span></td></tr>
+            <tr><td class="year">2024</td><td>Veo 6초 클립 통합, Hype 기능, Communities. 3년 누적 크리에이터 페이아웃 $70B 발표.</td><td><span class="cite"><span class="cite-tier t1">T1</span> moy-2024</span></td></tr>
+            <tr><td class="year">2025</td><td>Veo 3 Fast 무료 제공, Ask Studio, <strong>A/B 타이틀 테스트 기능</strong>. 4년 누적 페이아웃 $100B.</td><td><span class="cite"><span class="cite-tier t1">T1</span> moy-2025</span></td></tr>
+            <tr><td class="year">2026</td><td>Shorts <strong>일 2,000억+ 조회</strong>. CEO가 <strong>“AI slop” 차단 정책</strong>을 공식 명시. Shorts 피드에 이미지 포스트 통합 예정.</td><td><span class="cite"><span class="cite-tier t1">T1</span> mohan-2026</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>7.2 “지금도 유효” 항목 모음</h3>
+
+      <p>이 보고서의 주요 사실 중에서 <span class="age stable">현재 유효</span>로 분류한 항목과 그 근거입니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42%;">사실</th>
+              <th style="width:30%;">왜 지금도 유효한가</th>
+              <th>출처</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>2단계 구조 (후보 생성 → 랭킹)</td><td>Covington 2016 → Zhao 2019 → Goodrow 2021까지 일관 확인</td><td>2016 + 2019 + 2021</td></tr>
+            <tr><td>추천은 홈페이지 + 다음 동영상 두 곳에 노출</td><td>Goodrow 2021 + howyoutubeworks (지속 업데이트)에서 동일 명시</td><td>2021 + 지속 업데이트</td></tr>
+            <tr><td>“정해진 공식이 없다”는 원리</td><td>Goodrow 2021이 직접 명시한 원리. 후속 자료에서 반박 없음</td><td>2021</td></tr>
+            <tr><td>클릭 < 시청 시간 < 만족도</td><td>2012 → 2019 → 2021 자료에서 일관된 진화 방향</td><td>전체</td></tr>
+            <tr><td>위치 편향 보정 + 채널 단위 누적 신호의 중요성</td><td>2016 + 2019 논문이 명시. 추천 시스템의 일반 원리이므로 유지될 가능성 높음</td><td>2016 + 2019</td></tr>
+            <tr><td>borderline demote 정책</td><td>2019부터 시행, 2021 Goodrow가 효과 수치 공개, 정책 방향 변동 없음</td><td>2021</td></tr>
+            <tr><td>책임이 신호를 이긴다</td><td>Goodrow 2021이 명시. 정책 차원의 결정이라 알고리즘 진화와 무관</td><td>2021</td></tr>
+            <tr><td>검색 3대 요소 (Relevance/Engagement/Quality)</td><td>YouTube Help 지속 업데이트 페이지에 명시</td><td>지속</td></tr>
+            <tr><td>유료 검색 노출 없음</td><td>YouTube Help 명시</td><td>지속</td></tr>
+            <tr><td>AI slop 정책</td><td>Mohan 2026 최신 자료</td><td>2026</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>7.3 “바뀌었을 수도 있음” 항목 모음</h3>
+
+      <p>다음 항목은 <span class="age old">과거 정보</span>로 분류한 것입니다 — 원리는 유지되더라도 구체적 수치·구현은 바뀌었을 가능성이 있습니다.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42%;">사실</th>
+              <th style="width:30%;">왜 “과거 정보”인가</th>
+              <th>출처 시점</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>“하루 800억 개 신호 처리”</td><td>2021 시점 수치. 그 후 갱신된 숫자 공개 없음. 더 늘었을 가능성이 큼</td><td>2021</td></tr>
+            <tr><td>candidate generation의 정확한 신경망 구조</td><td>2016 모델 기준. 8년 동안 분명 진화. 단, “협업 필터링 기반” 원리는 유지</td><td>2016</td></tr>
+            <tr><td>ranking에 쓰이는 정확한 ML 구조 (MMoE + shallow tower)</td><td>2019 논문 기준. 그 후 변경됐을 가능성</td><td>2019</td></tr>
+            <tr><td>가중 곱셈의 정확한 가중치 값</td><td>“사람이 직접 튜닝”이라고만 명시, 구체 값 비공개. 지속적으로 변경</td><td>2019</td></tr>
+            <tr><td>borderline demote 70% 효과</td><td>2019 미국 시점 측정. 현재 효과는 다를 수 있음</td><td>2019</td></tr>
+            <tr><td>“추천에서 오는 borderline 시청 1% 미만”</td><td>2021 시점 측정</td><td>2021</td></tr>
+            <tr><td>dislikes의 정확한 알고리즘 활용</td><td>2021-11부터 dislikes 카운트 비공개 정책 변경 이후 후속 발언 없음</td><td>2021-09 이전</td></tr>
+            <tr><td>Shorts 일일 조회수 등 트래픽 수치</td><td>매년 발표마다 갱신됨. 가장 최근 수치(2,000억/일)는 2026-01 기준</td><td>해당 발표 시점</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout interp">
+        <span class="callout-label">실용적 결론</span>
+        <p><strong>원리는 신뢰</strong>해도 되고, <strong>구체적 수치는 “언제 기준”</strong>인지를 항상 확인해야 합니다. 누군가 “알고리즘은 X% 가중치로 좋아요를 본다”고 말한다면, 그건 (a) 2019 논문의 “사람이 튜닝하는 가중치”에 대한 추측이거나 (b) 본인 데이터로 추정한 것이지, <strong>공식 자료에서 나온 사실이 아닙니다</strong>.</p>
+      </div>
+
+    </section>
+
+    <!-- =============================================================
+         §8. 자료가 답하지 않는 것
+         ============================================================= -->
+    <section id="q8">
+      <span class="section-num">§ 8 · 모르는 것</span>
+      <h2>공식 자료가 답하지 <em>않는</em> 것</h2>
+      <p class="lead">알고리즘에 대해 “모른다”고 말해야 할 영역이 있습니다. 이 영역에 대한 추측은 이 보고서가 다루지 않습니다.</p>
+
+      <ul>
+        <li><strong>Shorts의 정확한 알고리즘 구조.</strong> 후보 생성·랭킹 모델이 롱폼과 같은지 다른지, 학습 신호가 무엇인지, swipe-stay vs swipe-away 가중치가 어떻게 작동하는지 — 공식 자료에 자세히 적혀 있지 않습니다. Shorts에 대해 공개된 것은 트래픽 규모, 수익화 자격, AI 도구 통합 정도뿐입니다.</li>
+        <li><strong>“View(조회)”의 정확한 정의.</strong> 몇 초부터 조회로 카운트되는지, Shorts와 롱폼의 정의가 같은지 공식 자료에 명시되어 있지 않습니다.</li>
+        <li><strong>알림(Notification) 표면의 알고리즘.</strong> Goodrow와 howyoutubeworks 모두 “두 자리(홈+다음 동영상)”만 추천 자리로 명시. 알림이 어떻게 결정되는지는 별도 자료 없음.</li>
+        <li><strong>구체적 가중치 값.</strong> 6가지 신호의 정확한 비중, multi-objective 결합 함수의 정확한 가중치 — 비공개.</li>
+        <li><strong>권위 인정 절차의 세부.</strong> 인간 평가자 가이드라인은 “공개되어 있다”고만 명시. 의료·뉴스 카테고리의 채널이 권위 인정을 받는 구체적 절차는 본 보고서에서 다루지 않음.</li>
+        <li><strong>광고 게재 알고리즘.</strong> 본 보고서는 organic(유기적) 추천·검색만 다룸. 광고 노출은 별도 시스템.</li>
+        <li><strong>국가/지역별 차이.</strong> 공식 자료는 글로벌 원리만 명시. 한국 시장의 특이점은 본 보고서가 자료로 확인하지 못한 영역.</li>
+      </ul>
+
+      <div class="callout warn">
+        <span class="callout-label">독자에게 권하는 검증</span>
+        <p>이 보고서의 핵심 인용 5개를 사용자가 원본 URL에서 직접 재확인하기를 권합니다 — 본 보고서의 핵심 논거가 여기에 걸려 있습니다.</p>
+        <ol style="margin-top:0.5rem;">
+          <li>Goodrow의 “We don't follow a set formula” → <a href="https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/">blog.youtube</a></li>
+          <li>Covington 2016의 2단계 funnel 그림과 weighted logistic regression 식 → <code>03_원문/papers_pdf/2016_covington_deep-neural-networks.pdf</code></li>
+          <li>Zhao 2019의 engagement vs satisfaction objectives 정의 → <code>03_원문/papers_pdf/2019_zhao_multitask-ranking.pdf</code></li>
+          <li>Goodrow의 borderline demotion 70% 결과와 0.5% 목표 → 위 blog.youtube URL</li>
+          <li>YouTube Help의 검색 3대 요소 → <a href="https://support.google.com/youtube/answer/16090438">support.google.com</a></li>
+        </ol>
+      </div>
+
+    </section>
+
+  </article>
+</div>
+
+<!-- ===================================================================
+     APPENDIX — Sources + Glossary
+     =================================================================== -->
+<section class="appendix" id="appendix">
+  <div class="appendix-inner">
+    <span class="section-num">부록</span>
+    <h2>출처 목록 + 용어집</h2>
+
+    <h3>A. 인용한 출처</h3>
+
+    <h4 style="margin-top:1.5rem;">Tier 1 — 공식 채널</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>제목</th><th>저자/발행처</th><th>날짜</th><th>URL</th></tr>
+        </thead>
+        <tbody>
+          <tr id="src-goodrow-2021">
+            <td><code>goodrow-2021</code></td>
+            <td>On YouTube's recommendation system</td>
+            <td>Cristos Goodrow (VP of Engineering, YouTube)</td>
+            <td class="year">2021-09-15</td>
+            <td><a href="https://blog.youtube/inside-youtube/on-youtubes-recommendation-system/">blog.youtube</a></td>
+          </tr>
+          <tr id="src-howyoutubeworks-rec">
+            <td><code>howyoutubeworks-rec</code></td>
+            <td>YouTube의 알고리즘 기반 맞춤 동영상</td>
+            <td>YouTube (공식 한국어 페이지)</td>
+            <td class="year">지속 업데이트</td>
+            <td><a href="https://www.youtube.com/howyoutubeworks/recommendations/">youtube.com/howyoutubeworks</a></td>
+          </tr>
+          <tr id="src-youtube-help-search">
+            <td><code>youtube-help-search</code></td>
+            <td>How YouTube Search Works</td>
+            <td>YouTube Help</td>
+            <td class="year">지속 업데이트</td>
+            <td><a href="https://support.google.com/youtube/answer/16090438">support.google.com</a></td>
+          </tr>
+          <tr id="src-mohan-2026">
+            <td><code>mohan-2026</code></td>
+            <td>From the CEO: What's coming to YouTube in 2026</td>
+            <td>Neal Mohan (CEO, YouTube)</td>
+            <td class="year">2026-01-21</td>
+            <td><a href="https://blog.youtube/inside-youtube/the-future-of-youtube-2026/">blog.youtube</a></td>
+          </tr>
+          <tr id="src-moy-2022">
+            <td><code>moy-2022</code></td>
+            <td>4 can't miss moments from Made on YouTube 2022</td>
+            <td>YouTube</td>
+            <td class="year">2022-09-27</td>
+            <td><a href="https://blog.youtube/news-and-events/top-moments-made-on-youtube-event-recap-icymi/">blog.youtube</a></td>
+          </tr>
+          <tr id="src-moy-2023">
+            <td><code>moy-2023</code></td>
+            <td>Made On YouTube: Empowering anyone to Create on YouTube</td>
+            <td>YouTube</td>
+            <td class="year">2023-09-21</td>
+            <td><a href="https://blog.youtube/news-and-events/made-on-youtube-2023/">blog.youtube</a></td>
+          </tr>
+          <tr id="src-moy-2024">
+            <td><code>moy-2024</code></td>
+            <td>A Future Full of Opportunities, Made On YouTube</td>
+            <td>YouTube</td>
+            <td class="year">2024-09-18</td>
+            <td><a href="https://blog.youtube/news-and-events/made-on-youtube-2024/">blog.youtube</a></td>
+          </tr>
+          <tr id="src-moy-2025">
+            <td><code>moy-2025</code></td>
+            <td>The next 20: Powering the future of entertainment</td>
+            <td>YouTube</td>
+            <td class="year">2025-09-16</td>
+            <td><a href="https://blog.youtube/news-and-events/made-on-youtube-2025/">blog.youtube</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 style="margin-top:1.5rem;">Tier 2 — 학술 논문</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>제목</th><th>저자</th><th>학회</th><th>연도</th></tr>
+        </thead>
+        <tbody>
+          <tr id="src-covington-2016">
+            <td><code>covington-2016</code></td>
+            <td>Deep Neural Networks for YouTube Recommendations</td>
+            <td>Covington, Adams, Sargin (Google)</td>
+            <td>RecSys</td>
+            <td class="year">2016</td>
+          </tr>
+          <tr id="src-zhao-2019">
+            <td><code>zhao-2019</code></td>
+            <td>Recommending What Video to Watch Next: A Multitask Ranking System</td>
+            <td>Zhao 등 (Google)</td>
+            <td>RecSys</td>
+            <td class="year">2019</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. 용어집</h3>
+
+    <div class="glossary-inline"><strong>알고리즘 (algorithm)</strong> — 컴퓨터에게 “어떤 순서로 무엇을 하라”고 적어둔 절차 묶음. 유튜브 알고리즘은 “어떤 영상을 어떤 사람에게 보여줄지” 결정하는 절차입니다.</div>
+
+    <div class="glossary-inline"><strong>추천 시스템 (recommendation system)</strong> — 사용자에게 다음에 볼 영상·아이템을 자동으로 제안하는 시스템. 유튜브 추천 시스템은 알고리즘으로 구현되어 있습니다.</div>
+
+    <div class="glossary-inline"><strong>후보 생성 (candidate generation)</strong> — 수십억 개의 영상에서 한 사용자에게 보여줄 후보 수백 개를 먼저 추리는 1단계.</div>
+
+    <div class="glossary-inline"><strong>랭킹 (ranking)</strong> — 추려진 수백 개 후보 각각에 점수를 매겨 순서를 정하는 2단계.</div>
+
+    <div class="glossary-inline"><strong>임베딩 (embedding)</strong> — 사람·영상·검색어를 수백 차원의 좌표로 표시한 것. 좌표가 가까우면 “비슷한 것”으로 시스템이 해석합니다.</div>
+
+    <div class="glossary-inline"><strong>협업 필터링 (collaborative filtering)</strong> — “나와 비슷한 사람들이 본 것”을 추천하는 가장 기본적인 추천 방법.</div>
+
+    <div class="glossary-inline"><strong>신경망 (neural network)</strong> — 사람의 뇌 신경 구조에서 영감을 받은 머신러닝 모델. 데이터로부터 패턴을 학습합니다.</div>
+
+    <div class="glossary-inline"><strong>참여 (engagement)</strong> — 클릭·시청 시간·재생 같은 “행동” 신호. “이 영상에 시간을 썼다”의 신호.</div>
+
+    <div class="glossary-inline"><strong>만족도 (satisfaction)</strong> — 좋아요·공유·별점·dismiss 같은 “감정” 신호. “이 영상에 시간 쓴 게 후회되지 않는다”의 신호.</div>
+
+    <div class="glossary-inline"><strong>가치 있는 시청 시간 (valued watchtime)</strong> — 시청자가 4–5점 별점을 줄 만큼 “가치 있다”고 여기는 영상에 쓴 시간. ML 모델이 별점 안 누른 사람의 별점도 예측해서 카운트합니다.</div>
+
+    <div class="glossary-inline"><strong>클릭베이트 (clickbait)</strong> — 자극적 썸네일·제목으로 클릭은 끌어내지만 시청자가 곧 떠나거나 후회하게 만드는 영상. 알고리즘이 적극적으로 차단합니다.</div>
+
+    <div class="glossary-inline"><strong>경계선상 콘텐츠 (borderline content)</strong> — 커뮤니티 가이드라인 위반은 아니지만 거의 위반에 가까운 콘텐츠. 음모론, 잘못된 의료 정보 등. 추천에서 demote됩니다.</div>
+
+    <div class="glossary-inline"><strong>권위 있는 콘텐츠 (authoritative content)</strong> — 뉴스·건강·금융·과학 같은 분야에서 전문성·신뢰성을 인정받은 채널의 콘텐츠. 해당 분야 검색·뉴스 슬롯에서 가산점.</div>
+
+    <div class="glossary-inline"><strong>demote / promote / remove</strong> — “노출 낮춤 / 노출 높임 / 삭제”의 세 가지 조치. demote는 영상이 남아 있지만 추천 노출이 줄어드는 것.</div>
+
+    <div class="glossary-inline"><strong>위치 편향 (position bias)</strong> — 같은 영상이라도 화면 윗자리에 있으면 클릭이 더 많이 일어나는 현상. 약 4배 차이 (Zhao 2019). 알고리즘 학습 시 이 편향을 보정합니다.</div>
+
+    <div class="glossary-inline"><strong>임프레션 (impression)</strong> — 시청자 화면에 썸네일이 한 번 노출된 사건. 흔히 말하는 “노출수”가 이것.</div>
+
+    <div class="glossary-inline"><strong>CTR (click-through rate, 클릭률)</strong> — 임프레션 중 실제로 클릭된 비율. <code>CTR = 클릭수 ÷ 임프레션수</code>.</div>
+
+    <div class="glossary-inline"><strong>retention (시청 유지율)</strong> — 영상이 끝까지 시청된 비율. 시청 시간의 핵심 지표.</div>
+
+    <div class="glossary-inline"><strong>SynthID</strong> — Google의 AI 생성물 자동 워터마크 기술. YouTube의 AI 도구로 만든 콘텐츠에 자동 부착됩니다.</div>
+
+    <div class="glossary-inline"><strong>AI slop</strong> — 저품질·반복적 AI 생성 콘텐츠를 가리키는 비공식 표현. 2026 CEO 글에서 공식 언급.</div>
+
+  </div>
+</section>
+
+<footer>
+  <p>유튜브 알고리즘, 쉽게 풀어쓴 안내서 — 2판</p>
+  <p>중학생·비개발자를 위한 안내서 · 초판 2026-05-13 · 2판 2026-05-15</p>
+  <p>이 보고서는 공식 자료가 직접 명시한 것만 포함합니다 · 추측·SEO 팁 제외</p>
+</footer>
+
+<script>
+// Simple ToC active highlighting
+(function() {
+  const tocLinks = document.querySelectorAll('.toc a');
+  const sections = Array.from(tocLinks).map(a => {
+    const id = a.getAttribute('href').slice(1);
+    return document.getElementById(id);
+  }).filter(Boolean);
+
+  function update() {
+    const scrollY = window.scrollY + 100;
+    let activeIdx = 0;
+    sections.forEach((s, i) => {
+      if (s.offsetTop <= scrollY) activeIdx = i;
+    });
+    tocLinks.forEach((a, i) => a.classList.toggle('active', i === activeIdx));
+  }
+
+  let raf;
+  window.addEventListener('scroll', () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+})();
+</script>
+
+</body>
+</html>
